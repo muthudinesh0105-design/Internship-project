@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>White &amp; Caramelized Blonde Chocolate — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="white">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html" class="active">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Pure Cocoa Butter: 20% to 36%</span>
+        <h1>White &amp; Caramelized Blonde</h1>
+        <p class="lead">
+          Crafted exclusively from pressed cacao fat (cocoa butter), milk solids, sugar, and vanilla—with zero
+          non-fat cacao powder—authentic white chocolate has a warm ivory-cream hue rather than chalky stark white.
+          Slowly roasting it transforms those milk proteins into golden-amber <strong>Blonde chocolate</strong>.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Temper Working Range</strong>28&deg;C &ndash; 29&deg;C (82&ndash;84&deg;F)</div>
+          <div class="stat-pill"><strong>Minimum Cocoa Butter</strong>20% (FDA &amp; EU)</div>
+          <div class="stat-pill"><strong>Artisan Couverture</strong>30% &ndash; 36% Cocoa Butter</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/white-chocolate.jpg" alt="Ivory white chocolate chunks with vanilla bean specks beside golden caramelized blonde chocolate" />
+        <div class="media-caption">Natural ivory cocoa butter white chocolate speckled with Madagascar vanilla beside toasted blonde squares.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; White &amp; Caramelized Blonde
+  </nav>
+
+  <main class="container">
+    <article class="split-feature">
+      <div class="split-text">
+        <h3>Why Real White Chocolate Is Ivory, Not Pure White</h3>
+        <p>
+          Cocoa butter is pressed from roasted cacao liquor using hydraulic presses. Un-deodorized ("natural")
+          cocoa butter retains a pale golden-ivory tint and subtle roasted cacao fragrance, whereas deodorized cocoa
+          butter is steam-filtered for a neutral dairy-forward profile.
+        </p>
+        <ul>
+          <li><strong>The Compound Trap:</strong> Cheap "white candy coatings" replace cocoa butter with hydrogenated palm kernel or coconut oil—lacking chocolate's signature 34&deg;C body-temperature melt.</li>
+          <li><strong>High-Cocoa-Butter Craft Bars:</strong> Artisan makers craft 33%–36% cocoa butter white chocolate with less sugar and whole Madagascar Bourbon vanilla beans.</li>
+          <li><strong>Flavor Canvas:</strong> Matcha green tea, freeze-dried yuzu, roasted pistachio, cardamom, and saffron infuse cleanly into pure cocoa butter.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/white-chocolate.jpg" alt="Close-up of ivory white chocolate, golden blonde chocolate, and cocoa butter drops" />
+      </div>
+    </article>
+
+    <article id="blonde" class="split-feature reverse">
+      <div class="split-text">
+        <h3>Caramelized "Blonde" Chocolate (Dulcey Style)</h3>
+        <p>
+          Discovered famously when pastry chef Fr&eacute;d&eacute;ric Bau accidentally left white chocolate warming in a
+          bain-marie for over 10 hours, <strong>Blonde chocolate</strong> is white chocolate baked or conched at
+          110&ndash;125&deg;C until lactose and milk proteins undergo the <strong>Maillard reaction</strong>.
+        </p>
+        <ul>
+          <li><strong>Color Shift:</strong> Turns from pale ivory into toasted amber-gold, matching dulce de leche or shortbread crust.</li>
+          <li><strong>Aromatic Profile:</strong> Rich notes of browned butter, toasted biscuit, salted toffee, and caramelized condensed milk without a drop of dark cacao solids.</li>
+          <li><strong>Culinary Uses:</strong> Whipped blonde namelaka creams, tart shells, salted pretzel bark, and espresso pairings.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/hero-assortment.jpg" alt="Assortment showing ivory white chocolate next to darker chocolate varieties" />
+      </div>
+    </article>
+
+    <section aria-labelledby="white-compare-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="white-compare-heading">White vs. Blonde vs. Compound Coating</h2>
+        <p>Spotting authentic cocoa butter chocolate on ingredient labels.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>Natural-Butter White</h4>
+          <p><strong>Ingredients:</strong> Cocoa butter, sugar, whole milk powder, vanilla.<br /><strong>Profile:</strong> Pale ivory color, subtle cacao aroma, crisp snap, silky 34&deg;C melt.</p>
+        </div>
+        <div class="info-box">
+          <h4>Deodorized White Couverture</h4>
+          <p><strong>Ingredients:</strong> Steam-deodorized cocoa butter, milk solids, sugar, lecithin.<br /><strong>Profile:</strong> Neutral dairy creaminess ideal for tinting pastel glazes and fruit ganaches.</p>
+        </div>
+        <div class="info-box">
+          <h4>Caramelized Blonde</h4>
+          <p><strong>Ingredients:</strong> Slow-roasted white chocolate (cocoa butter + caramelized milk &amp; sugar).<br /><strong>Profile:</strong> Warm biscuit-gold hue, browned butter, shortbread &amp; dulce de leche flavor.</p>
+        </div>
+        <div class="info-box">
+          <h4>Compound "White Coating"</h4>
+          <p><strong>Ingredients:</strong> Sugar, palm kernel oil, whey powder, artificial vanillin.<br /><strong>Profile:</strong> Waxy mouthfeel, does not require tempering, legally cannot be labeled white chocolate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="white-gallery-heading">
+      <div class="section-header">
+        <h2 id="white-gallery-heading">White &amp; Blonde Photo Gallery</h2>
+        <p>Realistic cocoa butter ivory, toasted blonde gold, and complementary pairings.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/white-chocolate.jpg" alt="Ivory white chocolate chunks and toasted blonde squares" />
+          <figcaption>Vanilla-bean white chocolate paired with caramelized blonde chocolate and cocoa butter wafers.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/ruby-chocolate.jpg" alt="Rose-pink ruby chocolate beside cream marble and berries" />
+          <figcaption>White chocolate shares high cocoa butter fluidity with rose-pink ruby chocolate.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/truffles-pralines.jpg" alt="Artisan chocolates and filled bonbons" />
+          <figcaption>White and blonde ganaches commonly form the creamy interior of dark-shelled bonbons.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="milk-chocolate.html">&larr; Milk &amp; Gianduja Chocolate</a></li>
+          <li><a href="ruby-specialty.html">Next: Ruby, Raw &amp; Plant-Based &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Interactive URL Cloud</a></li>
+          <li><a href="bean-to-bar.html">Tempering &amp; Cocoa Butter</a></li>
+          <li><a href="confections.html">Ganache &amp; Bonbons</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; White &amp; Blonde Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cacao Cultivars &amp; Single-Origin Terroir — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="terroir">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html" class="active">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Theobroma Cacao &bull; 20&deg;N to 20&deg;S</span>
+        <h1>Cacao Cultivars &amp; Single-Origin Terroir</h1>
+        <p class="lead">
+          Like fine wine grapes or specialty coffee, chocolate flavor starts with genetics, tropical soil, rainfall,
+          and local fermentation traditions. Explore the heirloom cultivars—Criollo, Forastero, Trinitario, and
+          Nacional—and the iconic origins that define single-origin chocolate.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Cacao Belt</strong>&plusmn;20&deg; of the Equator</div>
+          <div class="stat-pill"><strong>Fine-Flavor Share</strong>~12% of Global Harvest</div>
+          <div class="stat-pill"><strong>Pods per Tree/Yr</strong>20 &ndash; 50 Pods (~1.5 kg dried)</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/cacao-terroir.jpg" alt="Crimson, yellow, and purple cacao pods with fresh white pulp beans and dried fermented beans" />
+        <div class="media-caption">Ripe cacao pods revealing sweet white mucilage around the seeds alongside fermented, sun-dried beans.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; Cacao Cultivars &amp; Single-Origin Terroir
+  </nav>
+
+  <main class="container">
+    <section aria-labelledby="cultivars-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="cultivars-heading">The Four Major Cacao Cultivar Families</h2>
+        <p>Modern genomics recognizes 10+ distinct genetic clusters, traditionally grouped into four famed culinary families.</p>
+      </div>
+      <div class="info-grid">
+        <div id="criollo" class="info-box">
+          <h4>Criollo (&lt;5% Global Crop)</h4>
+          <p>Cultivated by the Maya and Olmec; pale ivory-pink cotyledons, delicate pods, low bitterness, and refined notes of caramel, almond, jasmine, and dried cherry.</p>
+        </div>
+        <div id="forastero" class="info-box">
+          <h4>Forastero (~80% Global Crop)</h4>
+          <p>Hardy Amazonian lineage dominant in West Africa (Ghana, Ivory Coast). Deep purple beans with bold, classic "brownie-cocoa" intensity and earthy bitterness.</p>
+        </div>
+        <div id="trinitario" class="info-box">
+          <h4>Trinitario (~10–15% Crop)</h4>
+          <p>Natural hybrid born in Trinidad after an 18th-century blight; combines Forastero vigor with Criollo aromatics—yielding vibrant citrus, plum, and spice notes.</p>
+        </div>
+        <div id="nacional" class="info-box">
+          <h4>Nacional / Arriba (Ecuador)</h4>
+          <p>Rare South American heirloom celebrated for fragrant white-flower, orange blossom, and roasted hazelnut aromas; often includes prized white-bean <em>Gran Blanco</em> strains.</p>
+        </div>
+      </div>
+    </section>
+
+    <article id="madagascar" class="split-feature">
+      <div class="split-text">
+        <h3>Iconic Single-Origin Regions</h3>
+        <p>
+          <strong>Madagascar (Sambirano Valley):</strong> Famous for unmistakable bright raspberry, blood orange,
+          and tart red-currant acidity that tastes fruity even at 75% cacao.
+        </p>
+        <ul>
+          <li id="venezuela"><strong>Venezuela (Chuao, Porcelana, Carenero):</strong> Historic Criollo and Trinitario coastal valleys producing silky roasted nut, panela sugar, and cacao-butter richness.</li>
+          <li><strong>Peru (Piura Blanco, Mara&ntilde;&oacute;n):</strong> Rare albino-white cacao beans yielding bright Meyer lemon, white peach, and panela sweetness with minimal astringency.</li>
+          <li><strong>Vietnam (Ben Tre &amp; Tien Giang):</strong> Mekong Delta Trinitario fermented in wooden boxes, famous for spiced plum, tamarind, and roasted cinnamon bark.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/cacao-terroir.jpg" alt="Freshly cut cacao pods and dried cacao beans on tropical harvest table" />
+      </div>
+    </article>
+
+    <section aria-labelledby="origin-table-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="origin-table-heading">Global Single-Origin Tasting Atlas</h2>
+        <p>Compare classic origins by dominant cultivar, fermentation style, and hallmark flavor notes.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Origin</th>
+              <th>Primary Cultivar</th>
+              <th>Color of 70% Bar</th>
+              <th>Signature Flavor Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Madagascar (Sambirano)</strong></td>
+              <td>Trinitario / Criollo hybrid</td>
+              <td>Warm reddish-mahogany</td>
+              <td>Raspberry, red currant, pink grapefruit, lively acidity</td>
+            </tr>
+            <tr>
+              <td><strong>Ecuador (Esmeraldas / Los R&iacute;os)</strong></td>
+              <td>Nacional (Arriba)</td>
+              <td>Deep chestnut-espresso</td>
+              <td>Jasmine blossom, roasted walnut, dried fig, warm spice</td>
+            </tr>
+            <tr>
+              <td><strong>Venezuela (Chuao / Sur del Lago)</strong></td>
+              <td>Criollo &amp; Trinitario</td>
+              <td>Silky russet-brown</td>
+              <td>Molasses, toasted almond, cream, mellow wood</td>
+            </tr>
+            <tr>
+              <td><strong>Peru (Piura / Cusco)</strong></td>
+              <td>Gran Blanco / Chuncho</td>
+              <td>Lighter cinnamon-mahogany</td>
+              <td>Citrus zest, honeyed stone fruit, floral tea</td>
+            </tr>
+            <tr>
+              <td><strong>Ghana &amp; Ivory Coast</strong></td>
+              <td>Amelonado Forastero</td>
+              <td>Classic deep dark brown</td>
+              <td>Deep fudge, roasted cocoa nib, classic bittersweet backbone</td>
+            </tr>
+            <tr>
+              <td><strong>Dominican Republic (Hispaniola)</strong></td>
+              <td>Trinitario</td>
+              <td>Rich mahogany</td>
+              <td>Black cherry, dark raisin, cocoa butter creaminess</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="terroir-gallery-heading">
+      <div class="section-header">
+        <h2 id="terroir-gallery-heading">Terroir &amp; Bean-to-Bar Gallery</h2>
+        <p>Visual journey from tropical cacao pods to finished single-origin chocolate bars.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/cacao-terroir.jpg" alt="Colorful cacao pods and fermented beans" />
+          <figcaption>Pod color (crimson, yellow, purple) varies by cultivar; seeds inside begin coated in sweet citrusy pulp.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/dark-chocolate.jpg" alt="Single-origin 85% dark chocolate slabs and nibs" />
+          <figcaption>Minimal-ingredient single-origin dark bars (just cacao + cane sugar) highlight pure terroir.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/bean-to-bar.jpg" alt="Chocolatier tempering single-origin dark chocolate" />
+          <figcaption>Precision tempering locks single-origin cocoa butter into gleaming Form V crystals.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="ruby-specialty.html">&larr; Ruby, Raw &amp; Plant-Based</a></li>
+          <li><a href="bean-to-bar.html">Next: Bean-to-Bar &amp; Tempering &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Interactive URL Cloud</a></li>
+          <li><a href="dark-chocolate.html">Dark Chocolate (55%–100%)</a></li>
+          <li><a href="confections.html">Truffles &amp; Confections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Single-Origin Terroir Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruby, Raw, Stone-Ground &amp; Plant-Based Chocolate — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="ruby">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html" class="active">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Beyond the Classic Trio</span>
+        <h1>Ruby, Raw, Stone-Ground &amp; Plant-Based</h1>
+        <p class="lead">
+          From the rose-pink fourth chocolate category unveiled in 2017 to 16th-century Sicilian cold-worked Modica
+          bars, minimally roasted raw cacao, and modern oat-milk vegan couvertures—discover how processing creates
+          radically distinct colors and textures.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Ruby Temper Range</strong>28.5&deg;C &ndash; 29.5&deg;C</div>
+          <div class="stat-pill"><strong>Modica Cold Grind</strong>35&deg;C &ndash; 45&deg;C (No Sugar Melt)</div>
+          <div class="stat-pill"><strong>Color Origin</strong>Natural Cacao Anthocyanins</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/ruby-chocolate.jpg" alt="Naturally pink ruby chocolate shards with fresh raspberries and dark cacao nibs" />
+        <div class="media-caption">Natural rose-pink ruby chocolate paired with red berries and roasted cacao nibs.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; Ruby, Raw &amp; Specialty Chocolate
+  </nav>
+
+  <main class="container">
+    <article id="ruby" class="split-feature">
+      <div class="split-text">
+        <h3>Ruby Chocolate (The 4th Chocolate Category)</h3>
+        <p>
+          Developed over 13 years by Barry Callebaut and launched in 2017, <strong>Ruby chocolate</strong> receives
+          its dusty rose-magenta hue and tart berry flavor without added food coloring or fruit puree. Instead, makers
+          select unfermented or lightly fermented "Ruby cacao" beans rich in reddish-purple polyphenol precursors
+          and treat them with gentle citric acidification.
+        </p>
+        <ul>
+          <li><strong>Flavor Profile:</strong> Yogurt-like tang, red currant, cranberry, and creamy cocoa butter finish with almost no roasted bitterness.</li>
+          <li><strong>Cooking Tip:</strong> Avoid alkaline ingredients (like baking soda) or excessive moisture, which shift ruby's natural anthocyanin pigment toward muted grey-purple.</li>
+          <li><strong>Pairings:</strong> Pistachio, rosewater, Champagne, passionfruit, goat cheese, and matcha.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/ruby-chocolate.jpg" alt="Rose-pink ruby chocolate pieces alongside raspberries and freeze-dried berries" />
+      </div>
+    </article>
+
+    <article id="stone-ground" class="split-feature reverse">
+      <div class="split-text">
+        <h3>Raw Cacao &amp; Cold-Worked Stone-Ground Chocolate</h3>
+        <p>
+          Before 19th-century hydraulic presses and conches existed, Mesoamerican and Sicilian artisans ground cacao
+          on heated stone metates. In <strong>Modica, Sicily</strong>, <em>Cioccolato di Modica IGP</em> is still worked
+          below 45&deg;C so cane sugar never melts—creating a crystalline, sparkling, crumbly bite.
+        </p>
+        <ul>
+          <li id="raw"><strong>Raw / Unroasted Chocolate:</strong> Uses sun-dried beans processed below ~46&ndash;48&deg;C, preserving green, herbal, acidic, and astringent notes alongside heat-sensitive polyphenols.</li>
+          <li><strong>Mexican Table Chocolate (Chocolate de Mesa):</strong> Coarse stone-ground cacao, cane sugar, Ceylon cinnamon (<em>canela</em>), and sometimes almonds, built to whisk into frothy hot chocolate.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/cacao-terroir.jpg" alt="Colorful freshly cut cacao pods and dried fermented cacao beans" />
+      </div>
+    </article>
+
+    <section id="plant-based" aria-labelledby="specialty-grid-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="specialty-grid-heading">Plant-Based &amp; Alternative Sweetener Chocolates</h2>
+        <p>Modern craft chocolatiers formulate creamy dairy-free and low-glycemic bars without sacrificing snap or sheen.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>Oat-Milk Couverture</h4>
+          <p>Enzymatically hydrolyzed oat powder provides natural maltose sweetness and creamy viscosity with minimal cereal aftertaste—today's closest vegan match to classic milk chocolate.</p>
+        </div>
+        <div class="info-box">
+          <h4>Coconut-Cream &amp; Almond Milk</h4>
+          <p>Coconut cream powder adds tropical richness and softer snap; roasted almond or cashew flour mirrors European gianduja nuttiness.</p>
+        </div>
+        <div class="info-box">
+          <h4>Coconut Blossom &amp; Maple Sugar</h4>
+          <p>Unrefined palm nectar and maple sugars lend warm caramel, butterscotch, and mineral notes to dark craft bars.</p>
+        </div>
+        <div class="info-box">
+          <h4>Allulose &amp; Erythritol Bars</h4>
+          <p>Low-glycemic rare sugars crystallize differently in conching; allulose browns lightly and melts smoothly without erythritol's cooling sensation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="ruby-gallery-heading">
+      <div class="section-header">
+        <h2 id="ruby-gallery-heading">Specialty Chocolate Gallery</h2>
+        <p>Exploring natural pigments, stone-ground textures, and cacao variety aesthetics.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/ruby-chocolate.jpg" alt="Pink ruby chocolate shards with berries" />
+          <figcaption>Ruby chocolate's natural rose pigment originates from specialized cacao bean polyphenols.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/dark-chocolate.jpg" alt="Stone-ground dark chocolate and roasted cacao nibs" />
+          <figcaption>Stone-ground and raw dark chocolates retain pronounced cacao texture and earthy depth.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/white-chocolate.jpg" alt="Ivory and blonde chocolate" />
+          <figcaption>Plant-based white and blonde couvertures substitute oat or rice solids for dairy milk powder.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="white-chocolate.html">&larr; White &amp; Caramelized Blonde</a></li>
+          <li><a href="single-origin.html">Next: Cacao Cultivars &amp; Origins &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Interactive URL Cloud</a></li>
+          <li><a href="bean-to-bar.html">Bean-to-Bar Process</a></li>
+          <li><a href="confections.html">Truffles &amp; Confections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Ruby &amp; Specialty Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milk, Dark-Milk &amp; Gianduja Chocolate — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="milk">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html" class="active">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Cacao Solids: 25% to 55% + Dairy</span>
+        <h1>Milk, Dark-Milk &amp; Gianduja</h1>
+        <p class="lead">
+          Invented in Vevey, Switzerland in 1875 by Daniel Peter using Henri Nestl&eacute;'s condensed milk—and perfected
+          with Rodolphe Lindt's 1879 conching machine—milk chocolate marries roasted cacao with caramelized milk solids,
+          butterfat, and silky melt-in-the-mouth luxury.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Temper Working Range</strong>29&deg;C &ndash; 30&deg;C (84&ndash;86&deg;F)</div>
+          <div class="stat-pill"><strong>EU Minimum</strong>25% Cacao / 14% Milk</div>
+          <div class="stat-pill"><strong>US FDA Minimum</strong>10% Cacao Liquor / 12% Milk</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/milk-chocolate.jpg" alt="Velvety milk chocolate squares with melted swirl, roasted hazelnuts, and caramel shavings" />
+        <div class="media-caption">Warm chestnut-brown milk chocolate alongside roasted hazelnuts and caramelized shavings.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; Milk, Dark-Milk &amp; Gianduja
+  </nav>
+
+  <main class="container">
+    <article id="dark-milk" class="split-feature">
+      <div class="split-text">
+        <h3>European Silky Milk vs. 45%–55% Dark-Milk</h3>
+        <p>
+          Classic European milk chocolate typically uses 30–38% cacao solids blended with spray-dried whole milk
+          powder, yielding creamy notes of sweet cream, toffee, and vanilla. By contrast, craft
+          <strong>Dark-Milk (45%–55%)</strong> packs nearly double the cacao liquor—delivering the complex fruit
+          and roasted cocoa of a dark bar cushioned by a supple, milky finish.
+        </p>
+        <ul>
+          <li><strong>Chocolate Crumb Process (UK/Ireland &amp; US):</strong> Fresh liquid milk, sugar, and cacao liquor are vacuum-cooked together into caramelized "crumb" before refining, creating warm fudge &amp; butterscotch notes.</li>
+          <li><strong>Milk Fat Softening:</strong> Butterfat lowers the melting point of cocoa butter, making milk chocolate softer to the bite and cooler-tempering than dark chocolate.</li>
+          <li><strong>Malted &amp; Salted Styles:</strong> Adding barley malt or sea salt heightens dairy lactones and roasted Maillard aromatics.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/milk-chocolate.jpg" alt="Milk chocolate squares and glossy melted milk chocolate ribbon" />
+      </div>
+    </article>
+
+    <article id="gianduja" class="split-feature reverse">
+      <div class="split-text">
+        <h3>Gianduja (Piedmont Hazelnut Chocolate)</h3>
+        <p>
+          Born in Turin, Italy during Napoleon's Continental Blockade of 1806 when cacao imports grew scarce,
+          local chocolatiers extended their cacao paste with finely stone-ground <strong>Tonda Gentile delle Langhe</strong>
+          hazelnuts. Authentic gianduja contains at least <strong>25%–32% roasted hazelnut paste</strong>.
+        </p>
+        <ul>
+          <li><strong>No Added Cream Required:</strong> Hazelnut oil naturally softens cocoa butter, giving <em>Gianduiotti</em> ingots their signature velvet spreadability at room temperature.</li>
+          <li><strong>Dark vs. Milk Gianduja:</strong> Milk gianduja tastes like roasted praline cream; dark gianduja highlights deep toasted nut skin and bitter cocoa.</li>
+          <li><strong>Modern Legacy:</strong> Inspired spreadable chocolate-hazelnut creams, layered cremino cubes, and classic Viennese pastry fillings.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/truffles-pralines.jpg" alt="Artisan hazelnut gianduja pralines and cocoa-dusted truffles" />
+      </div>
+    </article>
+
+    <section aria-labelledby="milk-table-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="milk-table-heading">Regional &amp; Artisan Milk Chocolate Styles</h2>
+        <p>How dairy processing method and cacao percentage reshape color, sweetness, and flavor.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Style</th>
+              <th>Cacao %</th>
+              <th>Dairy Format</th>
+              <th>Color &amp; Texture</th>
+              <th>Signature Tasting Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Swiss / Belgian Classic</strong></td>
+              <td>30–38%</td>
+              <td>Whole milk powder + milk fat</td>
+              <td>Warm medium caramel; ultra-smooth</td>
+              <td>Sweet cream, gentle cocoa, honeyed vanilla</td>
+            </tr>
+            <tr>
+              <td><strong>British Crumb Milk</strong></td>
+              <td>26–32%</td>
+              <td>Vacuum-cooked milk-sugar-cacao crumb</td>
+              <td>Rich reddish-chestnut; plush</td>
+              <td>Cooked caramel, malted fudge, butterscotch</td>
+            </tr>
+            <tr>
+              <td><strong>Craft Dark-Milk</strong></td>
+              <td>45–55%</td>
+              <td>Grass-fed whole milk or buttermilk powder</td>
+              <td>Deep mahogany-chestnut; firm snap</td>
+              <td>Toasted brioche, dark berries, espresso latte</td>
+            </tr>
+            <tr>
+              <td><strong>Piedmont Gianduja</strong></td>
+              <td>25–35%</td>
+              <td>Milk solids + 30% Piedmont hazelnut paste</td>
+              <td>Warm hazelnut tan; spreadable melt</td>
+              <td>Roasted hazelnut, nougat, silky praline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="milk-gallery-heading">
+      <div class="section-header">
+        <h2 id="milk-gallery-heading">Milk Chocolate &amp; Gianduja Gallery</h2>
+        <p>Visual comparison across milk chocolate tempering, hazelnut confections, and chocolate color spectrum.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/milk-chocolate.jpg" alt="Milk chocolate squares with hazelnuts and melted chocolate" />
+          <figcaption>Roasted hazelnuts and caramelized shavings emphasize milk chocolate's warm caramel palette.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/truffles-pralines.jpg" alt="Handcrafted hazelnut pralines and bonbons" />
+          <figcaption>Layered hazelnut pralines and bonbons showcase milk chocolate's role in fine confections.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/hero-assortment.jpg" alt="Assortment of milk, dark, white, and ruby chocolates" />
+          <figcaption>Side-by-side comparison showing milk chocolate bridging dark cacao and ivory white.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="dark-chocolate.html">&larr; Dark &amp; Bittersweet Chocolate</a></li>
+          <li><a href="white-chocolate.html">Next: White &amp; Caramelized Blonde &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Interactive URL Cloud</a></li>
+          <li><a href="single-origin.html">Single-Origin Terroir</a></li>
+          <li><a href="confections.html">Truffles &amp; Pralines</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Milk &amp; Gianduja Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Cacao — Chocolate Varieties &amp; Interactive URL Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Encyclopedia &amp; Interactive URL Cloud</span>
+        <h1>The Complete Atlas of Chocolate Varieties</h1>
+        <p class="lead">
+          Explore the chemistry, cultivars, cacao percentages, tempering curves, and regional terroirs
+          behind every major chocolate style—from 100% unsweetened cacao liquor and single-origin dark bars
+          to caramelized blonde, Piedmont gianduja, and rose-hued ruby cacao.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <strong>8 Dedicated Pages</strong>
+            Deep-dive guides &amp; photo galleries
+          </div>
+          <div class="stat-pill">
+            <strong>28+ Cloud URLs</strong>
+            Filterable topic &amp; percentage navigator
+          </div>
+          <div class="stat-pill">
+            <strong>300+ Flavor Compounds</strong>
+            Formed during fermentation &amp; roasting
+          </div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/hero-assortment.jpg" alt="Assortment of dark, milk, white, and ruby chocolate bars with roasted cacao beans and a halved cacao pod" />
+        <div class="media-caption">
+          The four core chocolate color families—Dark, Milk, White, and Ruby—alongside roasted Theobroma cacao beans.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Interactive URL Cloud Section -->
+    <section id="url-cloud-section" aria-labelledby="cloud-heading">
+      <div class="section-header">
+        <h2 id="cloud-heading">Interactive Chocolate URL Cloud</h2>
+        <p>
+          Click any weighted URL pill in the cloud below to jump directly to that chocolate variety, cacao percentage,
+          cultivar, or culinary technique. Filter by category or search by keyword.
+        </p>
+      </div>
+      <div id="main-url-cloud" class="url-cloud-panel">
+        <noscript>
+          <p>Explore pages: <a href="dark-chocolate.html">Dark Chocolate</a> | <a href="milk-chocolate.html">Milk Chocolate</a> | <a href="white-chocolate.html">White Chocolate</a> | <a href="ruby-specialty.html">Ruby &amp; Specialty</a> | <a href="single-origin.html">Single-Origin</a> | <a href="bean-to-bar.html">Bean-to-Bar</a> | <a href="confections.html">Confections</a></p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- Realistic Chocolate Colour Spectrum -->
+    <section style="margin-top: 3.5rem;" aria-labelledby="spectrum-heading">
+      <div class="section-header">
+        <h2 id="spectrum-heading">Realistic Chocolate Colour &amp; Cacao Spectrum</h2>
+        <p>
+          A chocolate's natural color reveals its ratio of non-fat cacao solids, cocoa butter, milk solids,
+          Maillard caramelization, and polyphenol anthocyanins.
+        </p>
+      </div>
+      <div class="swatch-strip">
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #170d09; color: #f6eadc;">#170D09 &bull; 90–100%</div>
+          <div class="swatch-info">
+            <h4>Extra Dark / Baking</h4>
+            <p>Nearly pure roasted cacao mass; deep espresso mahogany with intense tannic grip.</p>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #331c13; color: #f6eadc;">#331C13 &bull; 70–85%</div>
+          <div class="swatch-info">
+            <h4>Bittersweet Dark</h4>
+            <p>Classic tasting chocolate; balanced cacao butter melt, dark fruit &amp; roasted nut notes.</p>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #5b331d; color: #f9efe2;">#5B331D &bull; 45–55%</div>
+          <div class="swatch-info">
+            <h4>Dark-Milk Blend</h4>
+            <p>High-cacao milk chocolate bridging roasted cacao depth with velvety dairy creaminess.</p>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #7e4d2e; color: #fff7ee;">#7E4D2E &bull; 30–40%</div>
+          <div class="swatch-info">
+            <h4>Classic Milk</h4>
+            <p>Warm chestnut tone from whole milk powder, caramel notes, and silky lactose sweetness.</p>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #c78b46; color: #26140b;">#C78B46 &bull; Blonde</div>
+          <div class="swatch-info">
+            <h4>Caramelized Blonde</h4>
+            <p>Amber-gold white chocolate slow-cooked to caramelize milk proteins and sugars.</p>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #efe2cd; color: #362216;">#EFE2CD &bull; Ivory</div>
+          <div class="swatch-info">
+            <h4>Pure White Chocolate</h4>
+            <p>Natural ivory-cream from unbleached cocoa butter, milk solids, and Madagascar vanilla.</p>
+          </div>
+        </article>
+        <article class="swatch-card">
+          <div class="swatch-color" style="background: #9f455a; color: #fff5f7;">#9F455A &bull; Ruby</div>
+          <div class="swatch-info">
+            <h4>Ruby Cacao</h4>
+            <p>Naturally rose-pink from specialized lightly fermented cacao beans with tart berry brightness.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Eight-Page Directory Cards with Pictures -->
+    <section style="margin-top: 3.5rem;" aria-labelledby="explore-heading">
+      <div class="section-header">
+        <h2 id="explore-heading">Explore Every Chocolate Chapter</h2>
+        <p>Every page in Atelier Cacao pairs realistic photography with technical composition data, history, and tasting notes.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <img class="card-img" src="images/dark-chocolate.jpg" alt="Broken 85% dark chocolate slabs with cacao nibs" />
+          <div class="card-body">
+            <span class="card-tag">55% – 100% Cacao</span>
+            <h3>Dark &amp; Bittersweet</h3>
+            <p>Compare 100% unsweetened baking liquor, 85% extra dark, 70% bittersweet, semisweet, and high-fluidity dark couverture.</p>
+            <a class="card-link" href="dark-chocolate.html">Open Dark Chocolate &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/milk-chocolate.jpg" alt="Creamy milk chocolate pieces with melted chocolate and roasted hazelnuts" />
+          <div class="card-body">
+            <span class="card-tag">25% – 55% Cacao</span>
+            <h3>Milk &amp; Gianduja</h3>
+            <p>Discover Swiss conched milk bars, American caramelized-crumb milk, 50% dark-milk, and Italian hazelnut gianduja.</p>
+            <a class="card-link" href="milk-chocolate.html">Open Milk &amp; Gianduja &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/white-chocolate.jpg" alt="Vanilla-speckled ivory white chocolate and golden toasted blonde chocolate" />
+          <div class="card-body">
+            <span class="card-tag">20%+ Cocoa Butter</span>
+            <h3>White &amp; Blonde</h3>
+            <p>Understand pure cocoa butter standards, deodorized vs natural butter, and how slow Maillard roasting creates blonde chocolate.</p>
+            <a class="card-link" href="white-chocolate.html">Open White &amp; Blonde &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/ruby-chocolate.jpg" alt="Rose-pink ruby chocolate shards with fresh raspberries and cacao nibs" />
+          <div class="card-body">
+            <span class="card-tag">4th Category &amp; Craft</span>
+            <h3>Ruby, Raw &amp; Plant-Based</h3>
+            <p>Explore naturally pink ruby cacao, unroasted raw bars, Modica stone-ground chocolate, and silky oat-milk vegan bars.</p>
+            <a class="card-link" href="ruby-specialty.html">Open Ruby &amp; Specialty &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/cacao-terroir.jpg" alt="Freshly cut colorful cacao pods showing white pulp and dried cacao beans" />
+          <div class="card-body">
+            <span class="card-tag">Botany &amp; Terroir</span>
+            <h3>Cacao Cultivars &amp; Origins</h3>
+            <p>Trace Criollo, Forastero, Trinitario, and Nacional beans across Madagascar, Ecuador, Venezuela, Peru, and Vietnam.</p>
+            <a class="card-link" href="single-origin.html">Open Single-Origin &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/bean-to-bar.jpg" alt="Chocolatier tempering glossy dark chocolate on a marble slab" />
+          <div class="card-body">
+            <span class="card-tag">Science &amp; Process</span>
+            <h3>Bean-to-Bar &amp; Tempering</h3>
+            <p>Follow the transformation from 6-day fermentation and winnowing to stone melanger refining and Form V crystal tempering.</p>
+            <a class="card-link" href="bean-to-bar.html">Open Bean-to-Bar &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="images/truffles-pralines.jpg" alt="Handcrafted cocoa-dusted truffles, hazelnut pralines, and gold-flecked bonbons" />
+          <div class="card-body">
+            <span class="card-tag">Pastry &amp; Tasting</span>
+            <h3>Truffles, Ganache &amp; Pralines</h3>
+            <p>Learn ganache emulsion ratios, French vs Belgian pralines, classic drinking chocolates, and how to prevent fat &amp; sugar bloom.</p>
+            <a class="card-link" href="confections.html">Open Confections &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comprehensive Quick-Reference Composition Table -->
+    <section style="margin-top: 3.5rem;" aria-labelledby="matrix-heading">
+      <div class="section-header">
+        <h2 id="matrix-heading">Master Chocolate Composition &amp; Tempering Matrix</h2>
+        <p>Regulatory benchmarks (FDA / EU Directive 2000/36/EC) and artisan working temperatures across major chocolate classes.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Chocolate Type</th>
+              <th>Cacao Solids</th>
+              <th>Cocoa Butter</th>
+              <th>Milk Solids</th>
+              <th>Typical Sugar</th>
+              <th>Melt / Cool / Work Temp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>100% Unsweetened Baking</strong></td>
+              <td>99–100%</td>
+              <td>50–55% (natural in liquor)</td>
+              <td>0%</td>
+              <td>0%</td>
+              <td>45&ndash;48&deg;C &rarr; 27&deg;C &rarr; 31&ndash;32&deg;C</td>
+            </tr>
+            <tr>
+              <td><strong>Bittersweet Dark (70–85%)</strong></td>
+              <td>70–85%</td>
+              <td>36–46%</td>
+              <td>0%</td>
+              <td>15–30%</td>
+              <td>45&ndash;48&deg;C &rarr; 27&deg;C &rarr; 31&ndash;32&deg;C</td>
+            </tr>
+            <tr>
+              <td><strong>Semisweet Dark (55–65%)</strong></td>
+              <td>55–65%</td>
+              <td>30–38%</td>
+              <td>0% (or trace butterfat)</td>
+              <td>35–45%</td>
+              <td>45&deg;C &rarr; 27&deg;C &rarr; 30&ndash;31&deg;C</td>
+            </tr>
+            <tr>
+              <td><strong>Dark-Milk (45–55%)</strong></td>
+              <td>45–55%</td>
+              <td>34–40%</td>
+              <td>12–18%</td>
+              <td>28–38%</td>
+              <td>44&deg;C &rarr; 26&deg;C &rarr; 29.5&ndash;30.5&deg;C</td>
+            </tr>
+            <tr>
+              <td><strong>Classic Milk (30–40%)</strong></td>
+              <td>30–40%</td>
+              <td>25–34%</td>
+              <td>14–24%</td>
+              <td>36–48%</td>
+              <td>43&ndash;45&deg;C &rarr; 26&deg;C &rarr; 29&ndash;30&deg;C</td>
+            </tr>
+            <tr>
+              <td><strong>White &amp; Caramelized Blonde</strong></td>
+              <td>0% non-fat solids</td>
+              <td>20–36%</td>
+              <td>14–26%</td>
+              <td>38–52%</td>
+              <td>40&ndash;42&deg;C &rarr; 25&deg;C &rarr; 28&ndash;29&deg;C</td>
+            </tr>
+            <tr>
+              <td><strong>Ruby Chocolate</strong></td>
+              <td>40–47% (specialized bean)</td>
+              <td>32–36%</td>
+              <td>14–20%</td>
+              <td>34–40%</td>
+              <td>42&ndash;44&deg;C &rarr; 26&deg;C &rarr; 28.5&ndash;29.5&deg;C</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>
+          An educational multi-page HTML encyclopedia and interactive URL Cloud dedicated to realistic chocolate colors,
+          cacao botany, bean-to-bar craft, and patisserie science.
+        </p>
+      </div>
+      <div>
+        <h4>Chocolate Varieties</h4>
+        <ul>
+          <li><a href="dark-chocolate.html">Dark &amp; Bittersweet (55%–100%)</a></li>
+          <li><a href="milk-chocolate.html">Milk, Dark-Milk &amp; Gianduja</a></li>
+          <li><a href="white-chocolate.html">White &amp; Caramelized Blonde</a></li>
+          <li><a href="ruby-specialty.html">Ruby, Raw &amp; Plant-Based</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Origins &amp; Craft</h4>
+        <ul>
+          <li><a href="single-origin.html">Single-Origin &amp; Cacao Cultivars</a></li>
+          <li><a href="bean-to-bar.html">Bean-to-Bar &amp; Tempering Curve</a></li>
+          <li><a href="confections.html">Truffles, Ganache &amp; Pralines</a></li>
+          <li><a href="index.html#url-cloud-section">Interactive URL Cloud</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Realistic Cacao Palette &amp; Multi-Page Reference</span>
+      <span>8 Illustrated Pages &bull; 28+ Direct Cloud URLs</span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark &amp; Bittersweet Chocolate (55%–100%) — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html" class="active">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Cacao Solids: 55% to 100%</span>
+        <h1>Dark &amp; Bittersweet Chocolate</h1>
+        <p class="lead">
+          Defined by the absence of milk solids and the prominence of roasted cacao liquor, dark chocolate spans
+          from approachable 55% semisweet baking bars to bold 100% pure cacao mass rich in flavanols, theobromine,
+          and terroir-driven aromatics.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Temper Working Range</strong>31&deg;C &ndash; 32&deg;C (88&ndash;90&deg;F)</div>
+          <div class="stat-pill"><strong>Theobromine</strong>~120&ndash;240 mg per 30 g</div>
+          <div class="stat-pill"><strong>Snap Acoustic</strong>Crisp, dry &amp; sharp</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/dark-chocolate.jpg" alt="85% dark chocolate slabs broken cleanly alongside roasted cacao nibs and whole beans" />
+        <div class="media-caption">85% dark chocolate exhibits a deep espresso-mahogany hue and clean crystalline fracture.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; Dark &amp; Bittersweet Chocolate
+  </nav>
+
+  <main class="container">
+    <article id="extra-dark" class="split-feature">
+      <div class="split-text">
+        <h3>85%–100% Extra Dark &amp; Unsweetened Baking</h3>
+        <p>
+          At 85% and above, sugar recedes into a structural supporting role, revealing the raw architecture of
+          fermented and roasted cacao nibs. True <strong>100% unsweetened baking chocolate</strong> (also called
+          <em>chocolate liquor</em> or <em>cacao mass</em>) contains roughly 50–55% natural cocoa butter and 45–50%
+          non-fat cacao solids with zero added sweetener.
+        </p>
+        <ul>
+          <li id="unsweetened"><strong>100% Unsweetened Liquor:</strong> Essential for brownies, mole sauces, and devil's food cake where you control sugar independently.</li>
+          <li><strong>85%–90% Extra Dark:</strong> Deep notes of espresso crema, black cherry, tobacco leaf, and toasted walnut with low glycemic impact.</li>
+          <li><strong>Mouthfeel:</strong> Requires extra cocoa butter or refined conching (24–48 hours) to avoid chalkiness.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/bean-to-bar.jpg" alt="Glossy tempered dark chocolate being worked on Carrara marble" />
+      </div>
+    </article>
+
+    <article id="bittersweet" class="split-feature reverse">
+      <div class="split-text">
+        <h3>70% Bittersweet &amp; 55%–65% Semisweet</h3>
+        <p>
+          <strong>70% Bittersweet</strong> is the international benchmark for craft tasting and pastry work: enough
+          sugar (30%) to unlock volatile fruit and floral esters, yet enough cacao (70%) to preserve lingering
+          complexity. Meanwhile, <strong id="semisweet">55%–65% Semisweet</strong> provides rounder sweetness ideal
+          for chocolate chip cookies, mirror glazes, and classic mousses.
+        </p>
+        <ul>
+          <li id="couverture"><strong>Dark Couverture (31%+ Cocoa Butter):</strong> Fluid, high-butter chocolate engineered for ultra-thin bonbon shells and crisp dipped truffles.</li>
+          <li><strong>Polyphenols &amp; Flavanols:</strong> Epicatechin and catechin antioxidants concentrate in non-fat cacao solids; Dutch-process alkalizing reduces them while darkening color.</li>
+          <li><strong>Pairings:</strong> Cabernet Sauvignon, aged tawny port, single-malt peated whisky, raspberries, flaky sea salt, and dark-roast espresso.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/truffles-pralines.jpg" alt="Dark chocolate truffles dusted with cocoa powder and glossy bonbons" />
+      </div>
+    </article>
+
+    <section aria-labelledby="dark-compare-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="dark-compare-heading">Dark Chocolate Classification Breakdown</h2>
+        <p>How cacao percentage alters flavor, viscosity, sweetness, and kitchen performance.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Style</th>
+              <th>Cacao %</th>
+              <th>Primary Flavor Profile</th>
+              <th>Viscosity / Cocoa Butter</th>
+              <th>Best Culinary Uses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Unsweetened / Cacao Liquor</strong></td>
+              <td>99–100%</td>
+              <td>Intense bitter roast, wood, bitter espresso</td>
+              <td>50–55% natural butter; thick when cooled</td>
+              <td>Fudge brownies, savory mole, custom-sweetened frostings</td>
+            </tr>
+            <tr>
+              <td><strong>Extra Dark</strong></td>
+              <td>80–92%</td>
+              <td>Dried fig, dark roast coffee, earthy tannin</td>
+              <td>38–45% butter; slow, waxy-rich melt</td>
+              <td>Tasting squares, low-sugar snacking, pairing with red wine</td>
+            </tr>
+            <tr>
+              <td><strong>Bittersweet Tasting</strong></td>
+              <td>70–79%</td>
+              <td>Balanced red berry, toasted almond, bright acidity</td>
+              <td>35–42% butter; glossy, crisp snap</td>
+              <td>Single-origin bars, flourless tortes, bitter ganache</td>
+            </tr>
+            <tr>
+              <td><strong>Semisweet</strong></td>
+              <td>55–69%</td>
+              <td>Sweet cocoa, vanilla, mild caramel</td>
+              <td>30–36% butter; creamy, crowd-pleasing</td>
+              <td>Chocolate chip cookies, chocolate bark, fondue</td>
+            </tr>
+            <tr>
+              <td><strong>Sweet Dark (EU "Eating")</strong></td>
+              <td>45–54%</td>
+              <td>Mild cocoa, prominent sugar sweetness</td>
+              <td>28–33% butter; softer snap</td>
+              <td>Molded hollow figures, everyday snacking bars</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="dark-gallery-heading">
+      <div class="section-header">
+        <h2 id="dark-gallery-heading">Dark Chocolate Visual Gallery</h2>
+        <p>From raw cacao pods and nibs to tempered couverture and finished truffles.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/dark-chocolate.jpg" alt="Macro view of 85% dark chocolate shards and nibs" />
+          <figcaption>85% Extra-Dark slabs broken to reveal fine crystal structure and matte-satin sheen.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/cacao-terroir.jpg" alt="Freshly harvested cacao pods and fermented dried cacao beans" />
+          <figcaption>Fermented and sun-dried cacao beans provide 100% of dark chocolate's non-fat solids.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/hero-assortment.jpg" alt="Dark chocolate bars alongside milk, white, and ruby chocolate" />
+          <figcaption>Dark chocolate side-by-side with lighter milk, white, and ruby varieties.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="index.html">&larr; Home &amp; Interactive URL Cloud</a></li>
+          <li><a href="milk-chocolate.html">Next: Milk &amp; Gianduja Chocolate &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="single-origin.html">Cacao Cultivars &amp; Origins</a></li>
+          <li><a href="bean-to-bar.html">Tempering &amp; Bean-to-Bar</a></li>
+          <li><a href="confections.html">Truffles &amp; Ganache</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Dark &amp; Bittersweet Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truffles, Ganache, Pralines &amp; Storage — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="confections">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html" class="active">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Patisserie, Emulsions &amp; Preservation</span>
+        <h1>Truffles, Ganache, Pralines &amp; Storage</h1>
+        <p class="lead">
+          Once tempered chocolate meets warm dairy cream, caramelized nut pastes, or liqueurs, it enters the art of
+          chocolaterie—from classic French cocoa-dusted truffles and Belgian molded bonbons to Japanese <em>Nama</em>
+          squares and thick European drinking chocolates.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Classic Truffle Ratio</strong>2 : 1 Dark Choco to Cream</div>
+          <div class="stat-pill"><strong>Ideal Storage</strong>15&ndash;18&deg;C, &lt;55% Humidity</div>
+          <div class="stat-pill"><strong>Avoid Refrigeration</strong>Prevents Sugar Bloom</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/truffles-pralines.jpg" alt="Luxury chocolate truffles dusted in dark cocoa, hazelnut pralines, and gold-flecked bonbons" />
+        <div class="media-caption">Dutch cocoa-dusted truffles, layered hazelnut pralines, and hand-painted molded bonbons.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; Truffles, Ganache &amp; Pralines
+  </nav>
+
+  <main class="container">
+    <article id="ganache" class="split-feature">
+      <div class="split-text">
+        <h3>Ganache Emulsion Science &amp; Truffles</h3>
+        <p>
+          <strong>Ganache</strong> is not a simple mixture—it is a stable fat-in-water emulsion formed when molten
+          cocoa butter droplets disperse smoothly inside hot cream. Adjusting the chocolate-to-cream ratio transforms
+          texture completely:
+        </p>
+        <ul>
+          <li><strong>1 : 1 (Pouring Glaze / Soft Filling):</strong> Fluid at room temperature; sets into spoonable tart or cake glaze.</li>
+          <li><strong>2 : 1 Dark (Hand-Rolled Truffles):</strong> Sets firm enough to scoop into rustic spheres, dip in tempered couverture, and roll in Dutch-process cocoa powder.</li>
+          <li><strong>2.5 : 1 to 3 : 1 (Milk or White Truffles):</strong> Because milk and white chocolates contain less hard cocoa butter, they need higher chocolate ratios to firm up cleanly.</li>
+          <li><strong>Japanese Nama Chocolate:</strong> Ultra-silky 2 : 1 dark or matcha ganache enriched with butter, sliced into velvet cubes and dusted in fine cocoa.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/truffles-pralines.jpg" alt="Hand-rolled cocoa truffles and bonbons on dark stoneware" />
+      </div>
+    </article>
+
+    <article id="pralines" class="split-feature reverse">
+      <div class="split-text">
+        <h3>Pralines, Molded Bonbons &amp; Mendiants</h3>
+        <p>
+          In Belgium, Jean Neuhaus II invented the molded <strong>praline</strong> shell in 1912—pouring tempered
+          couverture into polycarbonate molds, draining excess to leave a wafer-thin wall, and sealing nut pralin&eacute;,
+          salted caramel, or fruit jelly inside.
+        </p>
+        <ul>
+          <li><strong>Pralin&eacute; Paste:</strong> Roasted almonds or hazelnuts cooked in dry amber caramel, cooled, and ground into nutty paste folded with milk chocolate and crisp <em>feuilletine</em> crepe flakes.</li>
+          <li><strong>French Mendiants:</strong> Thin tempered discs studded with four classic dried fruits &amp; nuts symbolizing monastic orders (raisins, hazelnuts, dried figs, almonds).</li>
+          <li id="drinking"><strong>Hot Drinking Chocolate Traditions:</strong> Spanish <em>chocolate a la taza</em> (thickened with cornstarch for churros), Parisian <em>chocolat chaud</em> (melted 70% dark in whole milk), and spiced Mexican <em>chocolate caliente</em> with cinnamon &amp; chili.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/milk-chocolate.jpg" alt="Milk chocolate squares with roasted hazelnuts and melted swirl" />
+      </div>
+    </article>
+
+    <section id="storage" aria-labelledby="bloom-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="bloom-heading">Understanding Fat Bloom vs. Sugar Bloom</h2>
+        <p>That dusty grey-white haze on old chocolate is completely safe to eat—here is what causes it and how to prevent it.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>Fat Bloom (Thermal Migration)</h4>
+          <p><strong>Cause:</strong> Warm temperatures (&gt;24&deg;C) partially melt cocoa butter, which migrates to the surface and recrystallizes in dull Form VI clusters.<br /><strong>Feel:</strong> Smooth, slightly greasy when rubbed.</p>
+        </div>
+        <div class="info-box">
+          <h4>Sugar Bloom (Condensation)</h4>
+          <p><strong>Cause:</strong> Refrigerating chocolate causes ambient moisture to condense on the cold bar, dissolving surface sugar that dries as gritty crystals.<br /><strong>Feel:</strong> Rough, dry, powdery grit.</p>
+        </div>
+        <div class="info-box">
+          <h4>Ideal Wine-Cellar Storage</h4>
+          <p>Store sealed away from strong odors at <strong>15&ndash;18&deg;C (59&ndash;64&deg;F)</strong> and under 55% relative humidity. Dark bars keep 18–24 months; milk &amp; white 9–12 months; fresh cream truffles 10–14 days.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="confections-gallery-heading">
+      <div class="section-header">
+        <h2 id="confections-gallery-heading">Confections &amp; Tasting Gallery</h2>
+        <p>Pairing fine shells, nutty fillings, and tempered couverture across every chocolate family.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/truffles-pralines.jpg" alt="Assortment of truffles, hazelnut pralines, and gold-flecked bonbons" />
+          <figcaption>Contrasting textures of velvety cocoa powder, crisp molded bonbon shells, and layered praline.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/bean-to-bar.jpg" alt="Tempering glossy dark chocolate on marble" />
+          <figcaption>Paper-thin bonbon shells require impeccably tempered high-fluidity couverture chocolate.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/white-chocolate.jpg" alt="White and toasted blonde chocolate chunks" />
+          <figcaption>White and blonde chocolates create luminous shells and caramel-scented ganache fillings.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Home Chapters</h4>
+        <ul>
+          <li><a href="bean-to-bar.html">&larr; Bean-to-Bar &amp; Tempering</a></li>
+          <li><a href="index.html">Back to Home &amp; URL Cloud &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="dark-chocolate.html">Dark Chocolate (55%–100%)</a></li>
+          <li><a href="milk-chocolate.html">Milk &amp; Gianduja</a></li>
+          <li><a href="ruby-specialty.html">Ruby &amp; Specialty</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Confections &amp; Storage Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>White &amp; Caramelized Blonde Chocolate — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="white">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html" class="active">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Pure Cocoa Butter: 20% to 36%</span>
+        <h1>White &amp; Caramelized Blonde</h1>
+        <p class="lead">
+          Crafted exclusively from pressed cacao fat (cocoa butter), milk solids, sugar, and vanilla—with zero
+          non-fat cacao powder—authentic white chocolate has a warm ivory-cream hue rather than chalky stark white.
+          Slowly roasting it transforms those milk proteins into golden-amber <strong>Blonde chocolate</strong>.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Temper Working Range</strong>28&deg;C &ndash; 29&deg;C (82&ndash;84&deg;F)</div>
+          <div class="stat-pill"><strong>Minimum Cocoa Butter</strong>20% (FDA &amp; EU)</div>
+          <div class="stat-pill"><strong>Artisan Couverture</strong>30% &ndash; 36% Cocoa Butter</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/white-chocolate.jpg" alt="Ivory white chocolate chunks with vanilla bean specks beside golden caramelized blonde chocolate" />
+        <div class="media-caption">Natural ivory cocoa butter white chocolate speckled with Madagascar vanilla beside toasted blonde squares.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; White &amp; Caramelized Blonde
+  </nav>
+
+  <main class="container">
+    <article class="split-feature">
+      <div class="split-text">
+        <h3>Why Real White Chocolate Is Ivory, Not Pure White</h3>
+        <p>
+          Cocoa butter is pressed from roasted cacao liquor using hydraulic presses. Un-deodorized ("natural")
+          cocoa butter retains a pale golden-ivory tint and subtle roasted cacao fragrance, whereas deodorized cocoa
+          butter is steam-filtered for a neutral dairy-forward profile.
+        </p>
+        <ul>
+          <li><strong>The Compound Trap:</strong> Cheap "white candy coatings" replace cocoa butter with hydrogenated palm kernel or coconut oil—lacking chocolate's signature 34&deg;C body-temperature melt.</li>
+          <li><strong>High-Cocoa-Butter Craft Bars:</strong> Artisan makers craft 33%–36% cocoa butter white chocolate with less sugar and whole Madagascar Bourbon vanilla beans.</li>
+          <li><strong>Flavor Canvas:</strong> Matcha green tea, freeze-dried yuzu, roasted pistachio, cardamom, and saffron infuse cleanly into pure cocoa butter.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/white-chocolate.jpg" alt="Close-up of ivory white chocolate, golden blonde chocolate, and cocoa butter drops" />
+      </div>
+    </article>
+
+    <article id="blonde" class="split-feature reverse">
+      <div class="split-text">
+        <h3>Caramelized "Blonde" Chocolate (Dulcey Style)</h3>
+        <p>
+          Discovered famously when pastry chef Fr&eacute;d&eacute;ric Bau accidentally left white chocolate warming in a
+          bain-marie for over 10 hours, <strong>Blonde chocolate</strong> is white chocolate baked or conched at
+          110&ndash;125&deg;C until lactose and milk proteins undergo the <strong>Maillard reaction</strong>.
+        </p>
+        <ul>
+          <li><strong>Color Shift:</strong> Turns from pale ivory into toasted amber-gold, matching dulce de leche or shortbread crust.</li>
+          <li><strong>Aromatic Profile:</strong> Rich notes of browned butter, toasted biscuit, salted toffee, and caramelized condensed milk without a drop of dark cacao solids.</li>
+          <li><strong>Culinary Uses:</strong> Whipped blonde namelaka creams, tart shells, salted pretzel bark, and espresso pairings.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/hero-assortment.jpg" alt="Assortment showing ivory white chocolate next to darker chocolate varieties" />
+      </div>
+    </article>
+
+    <section aria-labelledby="white-compare-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="white-compare-heading">White vs. Blonde vs. Compound Coating</h2>
+        <p>Spotting authentic cocoa butter chocolate on ingredient labels.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <h4>Natural-Butter White</h4>
+          <p><strong>Ingredients:</strong> Cocoa butter, sugar, whole milk powder, vanilla.<br /><strong>Profile:</strong> Pale ivory color, subtle cacao aroma, crisp snap, silky 34&deg;C melt.</p>
+        </div>
+        <div class="info-box">
+          <h4>Deodorized White Couverture</h4>
+          <p><strong>Ingredients:</strong> Steam-deodorized cocoa butter, milk solids, sugar, lecithin.<br /><strong>Profile:</strong> Neutral dairy creaminess ideal for tinting pastel glazes and fruit ganaches.</p>
+        </div>
+        <div class="info-box">
+          <h4>Caramelized Blonde</h4>
+          <p><strong>Ingredients:</strong> Slow-roasted white chocolate (cocoa butter + caramelized milk &amp; sugar).<br /><strong>Profile:</strong> Warm biscuit-gold hue, browned butter, shortbread &amp; dulce de leche flavor.</p>
+        </div>
+        <div class="info-box">
+          <h4>Compound "White Coating"</h4>
+          <p><strong>Ingredients:</strong> Sugar, palm kernel oil, whey powder, artificial vanillin.<br /><strong>Profile:</strong> Waxy mouthfeel, does not require tempering, legally cannot be labeled white chocolate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="white-gallery-heading">
+      <div class="section-header">
+        <h2 id="white-gallery-heading">White &amp; Blonde Photo Gallery</h2>
+        <p>Realistic cocoa butter ivory, toasted blonde gold, and complementary pairings.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/white-chocolate.jpg" alt="Ivory white chocolate chunks and toasted blonde squares" />
+          <figcaption>Vanilla-bean white chocolate paired with caramelized blonde chocolate and cocoa butter wafers.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/ruby-chocolate.jpg" alt="Rose-pink ruby chocolate beside cream marble and berries" />
+          <figcaption>White chocolate shares high cocoa butter fluidity with rose-pink ruby chocolate.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/truffles-pralines.jpg" alt="Artisan chocolates and filled bonbons" />
+          <figcaption>White and blonde ganaches commonly form the creamy interior of dark-shelled bonbons.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="milk-chocolate.html">&larr; Milk &amp; Gianduja Chocolate</a></li>
+          <li><a href="ruby-specialty.html">Next: Ruby, Raw &amp; Plant-Based &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Interactive URL Cloud</a></li>
+          <li><a href="bean-to-bar.html">Tempering &amp; Cocoa Butter</a></li>
+          <li><a href="confections.html">Ganache &amp; Bonbons</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; White &amp; Blonde Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean-to-Bar Processing &amp; Tempering Science — Atelier Cacao</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="craft">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <span class="brand-swatch" aria-hidden="true"></span>
+        <span>Atelier Cacao</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">URL Cloud Hub</a>
+        <a href="dark-chocolate.html">Dark</a>
+        <a href="milk-chocolate.html">Milk &amp; Gianduja</a>
+        <a href="white-chocolate.html">White &amp; Blonde</a>
+        <a href="ruby-specialty.html">Ruby &amp; Specialty</a>
+        <a href="single-origin.html">Single-Origin</a>
+        <a href="bean-to-bar.html" class="active">Bean-to-Bar</a>
+        <a href="confections.html">Confections</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Post-Harvest &amp; Crystal Physics</span>
+        <h1>From Cacao Pod to Tempered Bar</h1>
+        <p class="lead">
+          Fresh cacao seeds taste bitter and violet—nothing like chocolate. Only through microbial fermentation,
+          sun-drying, roasting, particle refining below 20 microns, conching, and Form V cocoa-butter tempering
+          does cacao become glossy, snapping chocolate.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><strong>Particle Size</strong>15 &ndash; 20 Microns (Imperceptible)</div>
+          <div class="stat-pill"><strong>Ideal Crystal</strong>Form V (&beta;<sub>V</sub>) at 33.8&deg;C</div>
+          <div class="stat-pill"><strong>Fermentation</strong>5 &ndash; 7 Days at 45&ndash;50&deg;C</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="images/bean-to-bar.jpg" alt="Chocolatier tempering glossy dark chocolate on a Carrara marble slab with stainless scraper" />
+        <div class="media-caption">Tabling molten chocolate on cool Carrara marble aligns cocoa butter into stable Form V beta-crystals.</div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home &amp; URL Cloud</a> &rsaquo; Bean-to-Bar Processing &amp; Tempering
+  </nav>
+
+  <main class="container">
+    <article id="fermentation" class="split-feature">
+      <div class="split-text">
+        <h3>1. Harvest, Fermentation &amp; Sun Drying</h3>
+        <p>
+          Inside a freshly split cacao pod sit 30–50 beans wrapped in sweet, tangy white pulp. Placed in tiered cedar
+          boxes or banana-leaf heaps for <strong>5 to 7 days</strong>, wild yeasts convert pulp sugars into ethanol,
+          then acetic acid bacteria oxidize ethanol into acetic acid—generating 45–50&deg;C heat that kills the seed
+          germ and creates chocolate's amino-acid flavor precursors.
+        </p>
+        <ul>
+          <li><strong>Sun Drying (5–10 days):</strong> Drops moisture from ~55% to below 7%, halts mold, and evaporates harsh volatile acetic acid.</li>
+          <li><strong>Roasting (110&ndash;145&deg;C):</strong> Triggers Maillard reactions between amino acids and reducing sugars, creating nutty, caramel, and roasted cocoa aromas while loosening paper-thin husks.</li>
+          <li><strong>Winnowing:</strong> Cracks roasted beans and uses air currents to separate crisp <em>cacao nibs</em> from light outer shells.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/cacao-terroir.jpg" alt="Freshly cut cacao pods with white pulp alongside sun-dried brown fermented beans" />
+      </div>
+    </article>
+
+    <article id="conching" class="split-feature reverse">
+      <div class="split-text">
+        <h3>2. Melanger Grinding, Refining &amp; Conching</h3>
+        <p>
+          In craft bean-to-bar workshops, granite-wheeled stone <strong>melangers</strong> crush cacao nibs and sugar
+          for 24–72 hours. Friction melts the nibs' cocoa butter (~52% fat), turning dry fragments into fluid liquor
+          while reducing solid particles under <strong>20 microns</strong>—smaller than the human tongue can detect.
+        </p>
+        <ul>
+          <li><strong>Conching Magic:</strong> Prolonged warm agitation (50–80&deg;C) coats every sugar and cacao particle evenly in fat and vents sour acetic &amp; moisture vapors.</li>
+          <li><strong>Short vs. Long Conche:</strong> Fruit-forward single-origin bars conche 12–24 hours to preserve bright berry notes; silky European milk bars conche 48–72 hours.</li>
+        </ul>
+      </div>
+      <div class="split-media">
+        <img src="images/dark-chocolate.jpg" alt="Finely conched 85% dark chocolate slabs and roasted cacao nibs" />
+      </div>
+    </article>
+
+    <section id="tempering" aria-labelledby="polymorph-heading" style="margin-bottom: 3rem;">
+      <div class="section-header">
+        <h2 id="polymorph-heading">3. Cocoa Butter Polymorphism &amp; Form V Tempering</h2>
+        <p>Cocoa butter is polymorphic—it solidifies into six crystal forms (I–VI), yet only Form V creates mirror shine and crisp snap.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Crystal Form</th>
+              <th>Melting Point</th>
+              <th>Appearance &amp; Snap</th>
+              <th>Notes for Chocolatiers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Form I &amp; II</strong></td>
+              <td>17&deg;C &ndash; 21&deg;C</td>
+              <td>Soft, crumbly, dull matte</td>
+              <td>Unstable; melts immediately on fingers and recrystallizes poorly.</td>
+            </tr>
+            <tr>
+              <td><strong>Form III &amp; IV</strong></td>
+              <td>25&deg;C &ndash; 28&deg;C</td>
+              <td>Firm but bends instead of snapping</td>
+              <td>Forms when melted chocolate cools at room temperature without seeding; blooms rapidly.</td>
+            </tr>
+            <tr>
+              <td><strong>Form V (&beta;<sub>V</sub>) &mdash; Target</strong></td>
+              <td>33.5&deg;C &ndash; 34&deg;C</td>
+              <td>Mirror gloss, sharp snap, clean mold release</td>
+              <td>Contracts slightly on cooling; stable at room temp yet melts effortlessly at body temp (37&deg;C).</td>
+            </tr>
+            <tr>
+              <td><strong>Form VI</strong></td>
+              <td>~36&deg;C</td>
+              <td>Hard, waxy, grey-white surface bloom</td>
+              <td>Forms slowly over months or after temperature swings; safe to eat, lacks fine melt.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="craft-gallery-heading">
+      <div class="section-header">
+        <h2 id="craft-gallery-heading">Bean-to-Bar Craft Gallery</h2>
+        <p>Visual milestones across fermentation, marble tempering, and finished bar craftsmanship.</p>
+      </div>
+      <div class="photo-gallery">
+        <figure class="gallery-figure">
+          <img src="images/bean-to-bar.jpg" alt="Marble slab tempering of glossy dark chocolate" />
+          <figcaption>Tabling two-thirds of melted chocolate to 27&deg;C seeds Form V crystals before re-warming to 31.5&deg;C.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/cacao-terroir.jpg" alt="Cacao pods and dried beans" />
+          <figcaption>Properly fermented beans show a deep brown interior fissure rather than unfermented slate purple.</figcaption>
+        </figure>
+        <figure class="gallery-figure">
+          <img src="images/hero-assortment.jpg" alt="Finished tempered bars across all chocolate categories" />
+          <figcaption>Properly tempered dark, milk, white, and ruby bars retain satin gloss and audible snap.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <section class="subpage-cloud-band" aria-label="Chocolate URL Cloud Navigation">
+    <div class="subpage-cloud-inner">
+      <div class="section-header">
+        <h2>Explore More Chocolate URLs</h2>
+        <p>Jump to any other chocolate variety, percentage, or origin in the URL Cloud.</p>
+      </div>
+      <div id="subpage-url-cloud" class="url-cloud-panel"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Atelier Cacao</h4>
+        <p>Exploring realistic chocolate colors, percentages, cultivars, and confectionery craft across eight illustrated pages.</p>
+      </div>
+      <div>
+        <h4>Previous &amp; Next Chapters</h4>
+        <ul>
+          <li><a href="single-origin.html">&larr; Cacao Cultivars &amp; Origins</a></li>
+          <li><a href="confections.html">Next: Truffles, Ganache &amp; Pralines &rarr;</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Interactive URL Cloud</a></li>
+          <li><a href="dark-chocolate.html">Dark Chocolate (55%–100%)</a></li>
+          <li><a href="white-chocolate.html">White &amp; Blonde Chocolate</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Atelier Cacao &bull; Bean-to-Bar &amp; Science Chapter</span>
+      <span><a href="index.html#url-cloud-section">Back to Full URL Cloud</a></span>
+    </div>
+  </footer>
+
+  <script src="cloud.js"></script>
+</body>
+</html>
