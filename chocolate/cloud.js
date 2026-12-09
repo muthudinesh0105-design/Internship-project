@@ -33,6 +33,7 @@
     { label: "Form V Tempering", url: "bean-to-bar.html#tempering", category: "Science & Craft", weight: 4, color: "#2f1910", desc: "Controlled crystallization for gloss, snap, and 34°C melt." },
     { label: "Crystal Polymorphs I–VI", url: "bean-to-bar.html#polymorph-heading", category: "Science & Craft", weight: 2, color: "#c78b46", desc: "Why beta Form V cocoa butter outlasts unstable forms." },
     { label: "Composition Matrix", url: "index.html#matrix-heading", category: "Science & Craft", weight: 2, color: "#5a321e", desc: "FDA & EU cacao/butter/milk standards and tempering table." },
+    { label: "Tasting Catalog (CRUD)", url: "index.html#tasting-catalog", category: "Science & Craft", weight: 4, color: "#8d4d24", desc: "Live SQLite chocolate bar inventory with Add, Edit, Delete, and AI Sommelier integration." },
 
     // Confections
     { label: "Ganache Ratios (1:1 / 2:1)", url: "confections.html#ganache", category: "Confections", weight: 4, color: "#3b1f15", desc: "Emulsion formulas for glazes, piped truffles, and slabs." },
