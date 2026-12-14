@@ -1,0 +1,214 @@
+{
+  "version": "2.0",
+  "title": "Atelier Cacao RAG Knowledge Corpus",
+  "chunks": [
+    {
+      "id": "dark-100-unsweetened",
+      "title": "100% Unsweetened Cacao Liquor & Baking Chocolate",
+      "category": "Cacao %",
+      "sourceUrl": "dark-chocolate.html#unsweetened",
+      "tags": ["100%", "unsweetened", "liquor", "cacao mass", "baking", "zero sugar", "intense"],
+      "content": "100% chocolate (cacao liquor or cacao mass) consists purely of finely ground roasted cacao nibs containing roughly 50–55% natural cocoa butter and 45–50% non-fat cacao solids, with zero added sugar. It delivers maximum polyphenol astringency, deep roasted bitterness, and concentrated terroir expression for bold sauces, mole, flourless cakes, and purist tastings."
+    },
+    {
+      "id": "dark-85-90-extra",
+      "title": "85%–90% Extra-Dark Chocolate",
+      "category": "Cacao %",
+      "sourceUrl": "dark-chocolate.html#extra-dark",
+      "tags": ["85%", "90%", "extra dark", "low sugar", "espresso", "tannic", "keto"],
+      "content": "85% to 90% extra-dark bars contain only 10–15% added cane sugar, allowing the bean's intrinsic acidity, roasted espresso notes, dried plum, and cacao tannins to lead. Higher cocoa butter content or longer conching keeps 85%+ bars creamy on the palate rather than chalky."
+    },
+    {
+      "id": "dark-70-bittersweet",
+      "title": "70% Bittersweet — The Tasting Benchmark",
+      "category": "Cacao %",
+      "sourceUrl": "dark-chocolate.html#bittersweet",
+      "tags": ["70%", "bittersweet", "benchmark", "single-origin", "tasting", "balanced"],
+      "content": "70% bittersweet chocolate is the craft chocolate industry benchmark because 30% sugar softens harsh bitterness and unlocks volatile fruit, floral, and roasted nut aromatics without masking single-origin terroir. In FDA rules, bittersweet/semisweet dark chocolate requires at least 35% cacao liquor; EU Directive 2000/36/EC requires at least 35% total dry cocoa solids."
+    },
+    {
+      "id": "dark-55-65-semisweet",
+      "title": "55%–65% Semisweet & Pastry Dark",
+      "category": "Cacao %",
+      "sourceUrl": "dark-chocolate.html#semisweet",
+      "tags": ["55%", "60%", "65%", "semisweet", "pastry", "ganache", "cookies", "mousse"],
+      "content": "55%–65% semisweet dark chocolate balances approachable sweetness with pronounced cocoa backbone, making it the everyday workhorse for chocolate chip cookies, silky mousses, tart fillings, and classic 2:1 dark chocolate ganache."
+    },
+    {
+      "id": "dark-couverture",
+      "title": "Couverture Fluidity & Cocoa Butter Ratio",
+      "category": "Science & Craft",
+      "sourceUrl": "dark-chocolate.html#couverture",
+      "tags": ["couverture", "fluidity", "viscosity", "dipping", "molding", "31%", "enrobing"],
+      "content": "Couverture chocolate contains a minimum of 31% total cocoa butter (often 35–40% in professional patisserie grades) compared to standard eating bars. Extra cocoa butter lowers viscosity so tempered chocolate flows into razor-thin bonbon shells, enrobes pralines cleanly, and sets with a high-gloss snap."
+    },
+    {
+      "id": "milk-classic-crumb",
+      "title": "Swiss Conched vs. British/American Crumb Milk Chocolate",
+      "category": "Chocolate Types",
+      "sourceUrl": "milk-chocolate.html",
+      "tags": ["milk chocolate", "swiss", "crumb", "caramelized", "lactose", "dairy", "30%", "40%"],
+      "content": "Classic milk chocolate combines 25–40% cacao with 12–24% milk solids and sugar. Swiss-style milk chocolate uses spray-dried whole milk powder for a fresh, milky creaminess, whereas British and American chocolate crumb vacuum-cooks fresh liquid milk, sugar, and cacao liquor together—producing caramelized toffee and cooked dairy notes."
+    },
+    {
+      "id": "milk-dark-milk",
+      "title": "45%–55% Craft Dark-Milk Chocolate",
+      "category": "Cacao %",
+      "sourceUrl": "milk-chocolate.html#dark-milk",
+      "tags": ["dark-milk", "45%", "50%", "55%", "high cacao milk", "caramel", "craft"],
+      "content": "Dark-milk chocolate elevates cacao content to 45–55% while preserving 12–18% whole milk solids. The result delivers single-origin complexity—espresso, toasted malt, dried fruit—wrapped in a velvety lactic melt with noticeably less sugar than conventional milk bars."
+    },
+    {
+      "id": "milk-gianduja",
+      "title": "Turin Piedmont Hazelnut Gianduja",
+      "category": "Chocolate Types",
+      "sourceUrl": "milk-chocolate.html#gianduja",
+      "tags": ["gianduja", "gianduiotto", "hazelnut", "piedmont", "turin", "nut paste", "cremino"],
+      "content": "Born in Turin, Italy during Napoleon-era cacao shortages, authentic Gianduja blends tempered milk or dark chocolate with 25–40% finely stone-ground roasted Piedmont hazelnuts (Nocciola Piemonte IGP). Because hazelnut oil stays liquid at room temperature, gianduja melts almost instantly on the tongue with a plush, nutty creaminess."
+    },
+    {
+      "id": "white-cocoa-butter",
+      "title": "Authentic White Chocolate vs. Compound Coatings",
+      "category": "Chocolate Types",
+      "sourceUrl": "white-chocolate.html",
+      "tags": ["white chocolate", "cocoa butter", "ivory", "compound", "palm oil", "deodorized", "vanilla"],
+      "content": "Legally, real white chocolate (FDA/EU) must contain at least 20% cocoa butter, at least 14% total milk solids, and up to 55% sugar, with zero non-fat cacao solids. Un-deodorized natural cocoa butter gives true white chocolate a warm ivory-cream color and subtle cacao aroma, whereas cheap compound 'white coatings' substitute palm kernel or coconut oil and feel waxy because they do not melt cleanly at 34°C."
+    },
+    {
+      "id": "white-blonde-maillard",
+      "title": "Caramelized Blonde Chocolate (Dulcey Style)",
+      "category": "Chocolate Types",
+      "sourceUrl": "white-chocolate.html#blonde",
+      "tags": ["blonde", "dulcey", "caramelized white", "maillard", "shortbread", "browned butter", "toffee"],
+      "content": "Created by baking or conching white chocolate at 110–125°C, Blonde chocolate transforms pale ivory cocoa butter and milk solids via the Maillard reaction between lactose and milk proteins. It develops a warm amber-gold hue and rich aromas of browned butter, shortbread biscuit, dulce de leche, and salted toffee."
+    },
+    {
+      "id": "ruby-cacao",
+      "title": "Ruby Chocolate & Natural Anthocyanins",
+      "category": "Chocolate Types",
+      "sourceUrl": "ruby-specialty.html#ruby",
+      "tags": ["ruby", "pink", "4th chocolate", "anthocyanin", "berry", "tart", "unfermented"],
+      "content": "Recognized as the fourth chocolate category after dark, milk, and white, Ruby chocolate derives its natural rose-pink color and tart red-berry, hibiscus, and yogurt-like tang from specialized Ruby cacao beans processed with gentle fermentation and controlled acidification to preserve natural polyphenol anthocyanins—with zero artificial dyes or fruit flavorings."
+    },
+    {
+      "id": "specialty-raw-modica-vegan",
+      "title": "Raw Cacao, Sicilian Modica Stone-Ground & Plant-Based Bars",
+      "category": "Chocolate Types",
+      "sourceUrl": "ruby-specialty.html#stone-ground",
+      "tags": ["raw", "modica", "stone-ground", "cold-worked", "vegan", "oat milk", "coconut", "plant-based"],
+      "content": "Modica stone-ground chocolate is worked below 45°C without conching so cane sugar remains unmelted in crisp, sparkling crystals. Raw cacao bars minimize roasting temperatures to preserve heat-sensitive polyphenols. Modern plant-based craft bars replace dairy with spray-dried oat milk, toasted coconut milk, cashew butter, or almond flour blended into pure cocoa butter."
+    },
+    {
+      "id": "cultivar-criollo",
+      "title": "Criollo Cultivar — Rare Heirloom Aromatics",
+      "category": "Origins & Cultivars",
+      "sourceUrl": "single-origin.html#criollo",
+      "tags": ["criollo", "porcelana", "chuao", "heirloom", "rare", "nutty", "low bitterness"],
+      "content": "Criollo represents under 5% of global cacao production due to low yields and disease sensitivity, yet is prized by craft makers for pale ivory-white cotyledons (such as Venezuelan Porcelana), minimal astringency, and delicate flavors of toasted nuts, honey, caramel, dried fig, and sweet cream."
+    },
+    {
+      "id": "cultivar-forastero",
+      "title": "Forastero Cultivar — Classic Bold Cocoa Backbone",
+      "category": "Origins & Cultivars",
+      "sourceUrl": "single-origin.html#forastero",
+      "tags": ["forastero", "west africa", "ghana", "amelonado", "bold", "earthy", "80%"],
+      "content": "Forastero accounts for roughly 80% of world cacao output (especially across Ghana, Côte d'Ivoire, and the Amazon basin). Hardy and high-yielding with deep purple beans, Forastero produces classic, robust, earthy chocolate intensity ideal for dark blends, cocoa powder, and high-volume couverture."
+    },
+    {
+      "id": "cultivar-trinitario-madagascar",
+      "title": "Trinitario Hybrid & Madagascar Sambirano Terroir",
+      "category": "Origins & Cultivars",
+      "sourceUrl": "single-origin.html#madagascar",
+      "tags": ["trinitario", "madagascar", "sambirano", "raspberry", "citrus", "fruity", "hybrid"],
+      "content": "Originating in Trinidad as a natural cross between Criollo and Forastero (~15% of global harvest), Trinitario combines disease vigor with expressive fruit and spice. In Madagascar's Sambirano Valley, Trinitario beans famously yield vibrant raspberry, red currant, and blood orange acidity."
+    },
+    {
+      "id": "cultivar-nacional-ecuador",
+      "title": "Ecuador Nacional (Arriba) — Floral Heritage Cacao",
+      "category": "Origins & Cultivars",
+      "sourceUrl": "single-origin.html#nacional",
+      "tags": ["nacional", "arriba", "ecuador", "floral", "jasmine", "orange blossom", "esmeraldas"],
+      "content": "Heirloom Ecuadorian Nacional (known as Arriba) is celebrated worldwide for unmistakable floral aromatics—jasmine, orange blossom, spice, and roasted nuttiness—rooted in coastal Esmeraldas and Manabí river valleys."
+    },
+    {
+      "id": "global-terroir-origins",
+      "title": "Global Single-Origin Terroir Map (Venezuela, Peru, Vietnam, Dominican Republic)",
+      "category": "Origins & Cultivars",
+      "sourceUrl": "index.html#global-terroir",
+      "tags": ["venezuela", "peru", "piura", "vietnam", "ben tre", "dominican", "terroir", "origins"],
+      "content": "Origin terroir dramatically shapes chocolate flavor: Venezuela (Chuao, Carenero) offers creamy nut, caramel, and plum; Peru (Piura Blanco, San Martín) delivers bright citrus, panela, and golden raisin; Vietnam (Ben Tre, Mekong Delta) yields spiced citrus and tamarind brightness; Dominican Republic (Hispaniola) brings red wine, cherry, and warm cacao; Ghana & Côte d'Ivoire deliver deep classic fudge and roasted cocoa."
+    },
+    {
+      "id": "process-fermentation-drying",
+      "title": "Fermentation (5–7 Days) & Sun Drying",
+      "category": "Science & Craft",
+      "sourceUrl": "bean-to-bar.html#fermentation",
+      "tags": ["fermentation", "yeast", "lactic", "acetic", "drying", "pulp", "precursors", "microbial"],
+      "content": "Fresh cacao seeds taste astringent and floral-bitter until fermented in wooden boxes or banana-leaf heaps for 5–7 days. Anaerobic yeasts first convert white pulp sugars into ethanol; aerobic bacteria then oxidize ethanol into acetic acid, raising pile temperature to 45–50°C and triggering enzymatic breakdown of proteins into amino-acid flavor precursors before sun drying drops moisture below 7.5%."
+    },
+    {
+      "id": "process-roasting-winnowing-conching",
+      "title": "Roasting, Winnowing, Melanger Refining (<20 Microns) & Conching",
+      "category": "Science & Craft",
+      "sourceUrl": "bean-to-bar.html#conching",
+      "tags": ["roasting", "winnowing", "nibs", "melanger", "microns", "conching", "texture", "smooth"],
+      "content": "Roasting (115–145°C) drives Maillard and Strecker reactions to generate 300+ aromatic compounds. Winnowing cracks roasted beans and fans away papery husks to isolate pure cacao nibs. Stone melangers crush nibs and sugar below 20 microns (finer than the human tongue can detect), while conching aerates molten chocolate for 12–72 hours to evaporate harsh acetic acid and coat every solid particle in cocoa butter."
+    },
+    {
+      "id": "science-tempering-polymorphs",
+      "title": "Cocoa Butter Polymorphism (Forms I–VI) & Tempering Curves",
+      "category": "Science & Craft",
+      "sourceUrl": "bean-to-bar.html#tempering",
+      "tags": ["tempering", "polymorph", "form v", "beta", "crystals", "snap", "gloss", "melt", "curve"],
+      "content": "Cocoa butter is polymorphic and can crystallize into six forms (I–VI). Only Beta Form V (melting ~33.8°C, just below human body temperature) gives satin gloss, crisp snap, mold shrinkage, and bloom resistance. Standard curves: Dark 45–48°C -> 27°C -> 31–32°C; Dark-Milk 44°C -> 26°C -> 29.5–30.5°C; Milk 43–45°C -> 26°C -> 29–30°C; White/Blonde 40–42°C -> 25°C -> 28–29°C; Ruby 42–44°C -> 26°C -> 28.5–29.5°C."
+    },
+    {
+      "id": "chemistry-bioactives-flavanols",
+      "title": "Cacao Chemistry: Theobromine, Flavanols, Anandamide & Lipids",
+      "category": "Science & Craft",
+      "sourceUrl": "index.html#chocolate-science-pairings",
+      "tags": ["chemistry", "theobromine", "flavanols", "polyphenols", "antioxidants", "caffeine", "anandamide", "stearic", "health"],
+      "content": "Dark chocolate contains key bioactive compounds: theobromine (~1–2% in cacao solids, a gentle vasodilator and stimulant milder than caffeine), epicatechin and catechin flavanols (antioxidant polyphenols linked to nitric-oxide vascular flow; reduced by heavy alkali/Dutch processing), trace phenylethylamine and anandamide, plus cocoa butter lipids rich in stearic acid (neutral on LDL cholesterol), oleic acid, and palmitic acid."
+    },
+    {
+      "id": "pairings-beverages-food",
+      "title": "Chocolate Tasting & Beverage Pairing Guide",
+      "category": "Confections",
+      "sourceUrl": "index.html#chocolate-science-pairings",
+      "tags": ["pairing", "wine", "coffee", "espresso", "tea", "whiskey", "rum", "cheese", "fruit"],
+      "content": "Match intensity and acidity when pairing chocolate: 70–85% Dark pairs with espresso, aged dark rum, tawny port, Zinfandel/Pinot Noir, or sharp aged Manchego; fruity Madagascar 70–75% shines with Earl Grey tea, fresh raspberries, or dry Riesling; Milk & Gianduja pair with cappuccino, roasted hazelnuts, and Bourbon; Caramelized Blonde pairs with cortado, sea salt, and pear tart; Ruby pairs with Champagne, rose tea, and passionfruit."
+    },
+    {
+      "id": "confections-ganache-ratios",
+      "title": "Ganache Emulsion Ratios (1:1, 2:1, 3:1)",
+      "category": "Confections",
+      "sourceUrl": "confections.html#ganache",
+      "tags": ["ganache", "ratio", "1:1", "2:1", "3:1", "truffle", "cream", "emulsion", "glaze"],
+      "content": "Ganache is a stabilized fat-in-water emulsion of chocolate and hot heavy cream. Using dark chocolate by weight: 1:1 (equal parts) makes a fluid pouring glaze or whipped frosting; 2:1 (two parts dark chocolate to one part cream) sets firm for hand-rolled cocoa-dusted truffles and cut bonbon slabs; 3:1 creates dense, pipeable praline fillings. For milk or white chocolate (higher fat/sugar, less cocoa solids), increase the ratio to 2.5:1 or 3:1 for truffles."
+    },
+    {
+      "id": "confections-pralines-mendiants",
+      "title": "Belgian Pralines, French Praliné & Mendiants",
+      "category": "Confections",
+      "sourceUrl": "confections.html#pralines",
+      "tags": ["praline", "praliné", "belgian", "bonbon", "mendiants", "caramelized nuts", "shell"],
+      "content": "A Belgian praline is a molded tempered chocolate shell filled with ganache, caramel, or gianduja, whereas French praliné is a paste of caramelized almonds and hazelnuts ground smooth or left crunchy with feuilletine wafer. Traditional French mendiants top tempered chocolate discs with four symbolic dried fruits and nuts representing monastic orders."
+    },
+    {
+      "id": "confections-drinking-chocolate",
+      "title": "Drinking Chocolate Styles (Parisian, Spanish, Mesoamerican)",
+      "category": "Confections",
+      "sourceUrl": "confections.html#drinking",
+      "tags": ["drinking chocolate", "hot chocolate", "chocolat chaud", "spanish", "mesoamerican", "spiced"],
+      "content": "True drinking chocolate melts chopped whole bars (containing natural cocoa butter) rather than using defatted cocoa powder. Parisian chocolat chaud whisks 70% dark chocolate into scalded whole milk for velvet richness; Spanish chocolate a la taza thickens dark chocolate with cornstarch for dipping churros; Mesoamerican xocolatl blends roasted cacao with chili, cinnamon, and vanilla in hot water."
+    },
+    {
+      "id": "confections-bloom-storage",
+      "title": "Preventing & Diagnosing Fat Bloom vs. Sugar Bloom",
+      "category": "Confections",
+      "sourceUrl": "confections.html#storage",
+      "tags": ["bloom", "fat bloom", "sugar bloom", "storage", "temperature", "humidity", "fridge", "white spots"],
+      "content": "Ideal chocolate storage is 15–18°C (59–64°F) at under 55% relative humidity in an airtight wrapper away from odors. Fat bloom appears as soft, greasy, whitish-gray swirls that melt when rubbed—caused by temperature swings melting cocoa butter and recrystallizing into coarse Form VI (fixable by re-tempering). Sugar bloom feels dry, rough, and dusty—caused by moisture condensation dissolving surface sugar and leaving crystals (irreversible without remelting and refining)."
+    }
+  ]
+}

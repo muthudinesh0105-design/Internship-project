@@ -26,17 +26,21 @@
     { label: "Nacional (Arriba)", url: "single-origin.html#nacional", category: "Origins & Cultivars", weight: 2, color: "#764628", desc: "Heirloom Ecuadorian cacao prized for jasmine & orange blossom." },
     { label: "Madagascar Sambirano", url: "single-origin.html#madagascar", category: "Origins & Cultivars", weight: 3, color: "#8e3945", desc: "Bright red-berry, raspberry, and citrus acidity." },
     { label: "Venezuela & Chuao", url: "single-origin.html#venezuela", category: "Origins & Cultivars", weight: 2, color: "#4a2717", desc: "Nutty, creamy Porcelana and historic Chuao valley bars." },
+    { label: "Global Terroir Map", url: "index.html#global-terroir", category: "Origins & Cultivars", weight: 3, color: "#5e331e", desc: "Vietnam Ben Tre, Peru Piura Blanco, Dominican Hispaniola, and Ghana." },
 
     // Science & Craft
     { label: "Fermentation & Drying", url: "bean-to-bar.html#fermentation", category: "Science & Craft", weight: 3, color: "#6b3e24", desc: "5–7 day microbial fermentation creating flavor precursors." },
     { label: "Melanger & Conching", url: "bean-to-bar.html#conching", category: "Science & Craft", weight: 3, color: "#472718", desc: "Refining below 20 microns and volatilizing harsh acids." },
     { label: "Form V Tempering", url: "bean-to-bar.html#tempering", category: "Science & Craft", weight: 4, color: "#2f1910", desc: "Controlled crystallization for gloss, snap, and 34°C melt." },
     { label: "Crystal Polymorphs I–VI", url: "bean-to-bar.html#polymorph-heading", category: "Science & Craft", weight: 2, color: "#c78b46", desc: "Why beta Form V cocoa butter outlasts unstable forms." },
+    { label: "Cacao Chemistry & Flavanols", url: "index.html#chocolate-science-pairings", category: "Science & Craft", weight: 3, color: "#462516", desc: "Theobromine, epicatechin polyphenols, and cocoa butter lipids." },
     { label: "Composition Matrix", url: "index.html#matrix-heading", category: "Science & Craft", weight: 2, color: "#5a321e", desc: "FDA & EU cacao/butter/milk standards and tempering table." },
     { label: "Tasting Catalog (CRUD)", url: "index.html#tasting-catalog", category: "Science & Craft", weight: 4, color: "#8d4d24", desc: "Live SQLite chocolate bar inventory with Add, Edit, Delete, and AI Sommelier integration." },
+    { label: "RAG Knowledge Explorer", url: "index.html#rag-explorer", category: "Science & Craft", weight: 4, color: "#7a492a", desc: "BM25 + TF-IDF semantic search across 26 encyclopedia chunks and live catalog." },
 
     // Confections
     { label: "Ganache Ratios (1:1 / 2:1)", url: "confections.html#ganache", category: "Confections", weight: 4, color: "#3b1f15", desc: "Emulsion formulas for glazes, piped truffles, and slabs." },
+    { label: "Wine & Coffee Pairings", url: "index.html#pairing-table", category: "Confections", weight: 3, color: "#683524", desc: "Pairing guide for espresso, tea, wine, spirits, fruits, and cheeses." },
     { label: "Belgian Pralines", url: "confections.html#pralines", category: "Confections", weight: 3, color: "#7f4c2c", desc: "Molded shells, caramelized nut praliné, and mendiants." },
     { label: "Drinking Chocolate", url: "confections.html#drinking", category: "Confections", weight: 2, color: "#4b2819", desc: "Parisian chocolat chaud, Spanish thick cup, and spiced Mesoamerican." },
     { label: "Fat vs. Sugar Bloom", url: "confections.html#storage", category: "Confections", weight: 2, color: "#9c7b65", desc: "Proper 15–18°C storage and diagnosing surface bloom." }

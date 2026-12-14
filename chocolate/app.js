@@ -10,7 +10,11 @@
     { id: 7, name: "Craft Dark-Milk 52%", category: "Milk & Gianduja", cacao_percent: 52, origin: "San Martín, Peru", cultivar: "Trinitario", tasting_notes: "Salted caramel, toasted brioche, espresso cream, balanced dairy", temper_temp: "44°C -> 26°C -> 29.5-30.5°C", price_usd: 8.75, rating: 4.8, swatch_hex: "#5b331d" },
     { id: 8, name: "Caramelized Blonde Dulcey 35%", category: "White & Blonde", cacao_percent: 35, origin: "Pressed West African Butter", cultivar: "Forastero Cocoa Butter", tasting_notes: "Browned butter, shortbread biscuit, dulce de leche, sea salt", temper_temp: "40-42°C -> 25°C -> 28-29°C", price_usd: 9.8, rating: 4.8, swatch_hex: "#c78b46" },
     { id: 9, name: "Madagascar Vanilla Ivory 34%", category: "White & Blonde", cacao_percent: 34, origin: "Pressed Cocoa Butter", cultivar: "Natural Cocoa Butter", tasting_notes: "Bourbon vanilla bean, sweet cream, delicate cocoa butter warmth", temper_temp: "40-42°C -> 25°C -> 28-29°C", price_usd: 8.4, rating: 4.6, swatch_hex: "#efe3d2" },
-    { id: 10, name: "Ruby RB1 Berry Reserve 47%", category: "Ruby & Specialty", cacao_percent: 47, origin: "Ecuador & Brazil", cultivar: "Specialized Ruby Cacao", tasting_notes: "Tart cranberry, hibiscus, yogurt tang, fresh raspberry brightness", temper_temp: "42-44°C -> 26°C -> 28.5-29.5°C", price_usd: 11.2, rating: 4.7, swatch_hex: "#9b4156" }
+    { id: 10, name: "Ruby RB1 Berry Reserve 47%", category: "Ruby & Specialty", cacao_percent: 47, origin: "Ecuador & Brazil", cultivar: "Specialized Ruby Cacao", tasting_notes: "Tart cranberry, hibiscus, yogurt tang, fresh raspberry brightness", temper_temp: "42-44°C -> 26°C -> 28.5-29.5°C", price_usd: 11.2, rating: 4.7, swatch_hex: "#9b4156" },
+    { id: 11, name: "Vietnam Ben Tre 72%", category: "Single-Origin", cacao_percent: 72, origin: "Mekong Delta, Vietnam", cultivar: "Trinitario", tasting_notes: "Tamarind, pink grapefruit, warm cinnamon spice, bright citrus", temper_temp: "45°C -> 27°C -> 31-32°C", price_usd: 10.25, rating: 4.8, swatch_hex: "#452116" },
+    { id: 12, name: "Dominican Hispaniola 70%", category: "Single-Origin", cacao_percent: 70, origin: "Duarte Province, Dominican Republic", cultivar: "Trinitario (Hispaniola)", tasting_notes: "Black cherry, red wine tannin, toasted almond, cocoa fudge", temper_temp: "45°C -> 27°C -> 31-32°C", price_usd: 9.4, rating: 4.7, swatch_hex: "#3b1e15" },
+    { id: 13, name: "Oat-Milk Craft 48%", category: "Ruby & Specialty", cacao_percent: 48, origin: "Colombia (Oat Milk Blend)", cultivar: "Trinitario / Plant-Based", tasting_notes: "Toasted oat cream, brown sugar, roasted cocoa, dairy-free melt", temper_temp: "43-44°C -> 26°C -> 29.5-30.5°C", price_usd: 9.6, rating: 4.6, swatch_hex: "#6c4832" },
+    { id: 14, name: "Sicilian Modica Stone-Ground 80%", category: "Ruby & Specialty", cacao_percent: 80, origin: "Modica, Italy (Ecuador Beans)", cultivar: "Cold-Worked Nacional", tasting_notes: "Sparkling unmelted cane sugar crunch, orange zest, raw roasted cacao", temper_temp: "Cold-worked <45°C (Unconched)", price_usd: 10.9, rating: 4.8, swatch_hex: "#2b160e" }
   ];
 
   const PRESET_SWATCHES = [
@@ -24,10 +28,154 @@
   ];
 
   const CATEGORIES = ["Dark", "Milk & Gianduja", "White & Blonde", "Ruby & Specialty", "Single-Origin"];
-  const STORAGE_KEY = "atelier_cacao_fallback_catalog_v1";
-  const CHAT_HISTORY_KEY = "atelier_cacao_fallback_chat_v1";
+  const STORAGE_KEY = "atelier_cacao_fallback_catalog_v2";
+  const CHAT_HISTORY_KEY = "atelier_cacao_fallback_chat_v2";
   const CHAT_SESSION_KEY = "atelier_cacao_chat_session_id";
   const GEMINI_KEY_STORAGE = "atelier_cacao_gemini_key";
+
+  const RAG_STOPWORDS = new Set([
+    "the", "and", "for", "with", "that", "this", "from", "what", "how", "why",
+    "when", "where", "which", "who", "can", "you", "are", "was", "were", "have",
+    "has", "had", "does", "did", "into", "about", "your", "our", "all", "any",
+    "but", "not", "use", "using", "tell", "give", "show", "explain", "best"
+  ]);
+
+  const RAG_SYNONYMS = {
+    pink: ["ruby", "anthocyanin"],
+    bitter: ["bittersweet", "tannic", "flavanols"],
+    spots: ["bloom", "fat", "sugar"],
+    streaks: ["bloom", "fat", "sugar"],
+    white: ["ivory", "cocoa", "butter", "white"],
+    wine: ["pairing", "pinot", "port"],
+    coffee: ["pairing", "espresso", "cortado"],
+    drink: ["pairing", "drinking", "chocolat"],
+    pair: ["pairing", "pairings"],
+    health: ["flavanols", "theobromine", "polyphenols"],
+    antioxidant: ["flavanols", "polyphenols"],
+    vegan: ["plant", "oat", "dairy"],
+    crunch: ["modica", "stone", "sugar"],
+    melt: ["tempering", "form", "cocoa"],
+    shine: ["gloss", "tempering", "form"],
+    snap: ["tempering", "form"]
+  };
+
+  let cachedKnowledgeChunks = null;
+
+  function tokenizeRag(text, expandSynonyms) {
+    const raw = String(text || "").toLowerCase().match(/[a-z0-9%]+/g) || [];
+    const tokens = raw.filter((t) => (t.length >= 2 || t.includes("%")) && !RAG_STOPWORDS.has(t));
+    if (expandSynonyms) {
+      const extra = [];
+      tokens.forEach((t) => {
+        if (RAG_SYNONYMS[t]) extra.push(...RAG_SYNONYMS[t]);
+      });
+      tokens.push(...extra);
+    }
+    return tokens;
+  }
+
+  async function loadKnowledgeCorpus() {
+    if (cachedKnowledgeChunks) return cachedKnowledgeChunks;
+    try {
+      const res = await fetch("knowledge-base.json");
+      if (res.ok) {
+        const json = await res.json();
+        if (Array.isArray(json.chunks)) {
+          cachedKnowledgeChunks = json.chunks.map((c) => ({ ...c, kind: "encyclopedia" }));
+          return cachedKnowledgeChunks;
+        }
+      }
+    } catch (_) {}
+    cachedKnowledgeChunks = LOCAL_TOPICS.map((t, idx) => ({
+      id: `topic-${idx}`,
+      title: t.title,
+      category: "Encyclopedia",
+      sourceUrl: (t.links[0] && t.links[0].url) || "index.html",
+      tags: t.keywords,
+      content: t.summary,
+      kind: "encyclopedia"
+    }));
+    return cachedKnowledgeChunks;
+  }
+
+  async function retrieveClientRag(query, catalog, topK) {
+    const kLimit = topK || 4;
+    const corpus = await loadKnowledgeCorpus();
+    const docs = corpus.concat(
+      (catalog || []).map((item) => ({
+        id: `catalog-${item.id}`,
+        title: `${item.name} (${item.cacao_percent}%)`,
+        category: `Catalog • ${item.category}`,
+        sourceUrl: "index.html#tasting-catalog",
+        tags: [item.category, item.origin, item.cultivar, `${item.cacao_percent}%`],
+        content: `${item.name} is a ${item.cacao_percent}% ${item.category} chocolate from ${item.origin} (cultivar: ${item.cultivar}). Tasting notes: ${item.tasting_notes}. Tempering: ${item.temper_temp}. Price: $${Number(item.price_usd).toFixed(2)}, Rating: ${item.rating}/5.`,
+        kind: "catalog"
+      }))
+    );
+
+    const qTokens = tokenizeRag(query, true);
+    if (!qTokens.length || !docs.length) return { results: [], totalChunks: docs.length };
+
+    const df = {};
+    const docData = docs.map((d) => {
+      const dt = tokenizeRag(`${d.title} ${(d.tags || []).join(" ")} ${d.content}`, false);
+      const tt = new Set(tokenizeRag(`${d.title} ${(d.tags || []).join(" ")}`, false));
+      const tf = {};
+      dt.forEach((t) => {
+        tf[t] = (tf[t] || 0) + 1;
+      });
+      Object.keys(tf).forEach((t) => {
+        df[t] = (df[t] || 0) + 1;
+      });
+      return { d, dt, tt, tf };
+    });
+
+    const nDocs = docs.length;
+    const avgdl = docData.reduce((s, x) => s + x.dt.length, 0) / Math.max(1, nDocs);
+    const k1 = 1.5;
+    const b = 0.75;
+    const qCounts = {};
+    qTokens.forEach((t) => {
+      qCounts[t] = (qCounts[t] || 0) + 1;
+    });
+    const uniqueQ = Object.keys(qCounts).length;
+
+    const scored = [];
+    docData.forEach(({ d, dt, tt, tf }) => {
+      if (!dt.length) return;
+      let bm25 = 0;
+      let matched = 0;
+      Object.keys(qCounts).forEach((term) => {
+        if (!tf[term]) return;
+        matched += 1;
+        const idf = Math.log((nDocs - (df[term] || 0) + 0.5) / ((df[term] || 0) + 0.5) + 1.0);
+        const numer = tf[term] * (k1 + 1.0);
+        const denom = tf[term] + k1 * (1.0 - b + b * (dt.length / avgdl));
+        const titleBoost = tt.has(term) ? 1.35 : 1.0;
+        bm25 += idf * (numer / denom) * titleBoost * Math.min(1.5, 1.0 + 0.2 * (qCounts[term] - 1));
+      });
+      if (bm25 > 0) {
+        const cov = matched / Math.max(1, uniqueQ);
+        scored.push({ raw: bm25 * (0.75 + 0.5 * cov), d });
+      }
+    });
+
+    scored.sort((a, b2) => b2.raw - a.raw);
+    if (!scored.length) return { results: [], totalChunks: nDocs };
+
+    const maxScore = scored[0].raw;
+    const results = scored.slice(0, kLimit).map(({ raw, d }) => ({
+      id: d.id,
+      title: d.title,
+      category: d.category,
+      sourceUrl: d.sourceUrl,
+      kind: d.kind,
+      score: Number(Math.min(0.99, Math.max(0.25, (raw / Math.max(maxScore, 1e-6)) * 0.96)).toFixed(2)),
+      snippet: d.content.length > 210 ? d.content.slice(0, 210).trimEnd() + "..." : d.content,
+      content: d.content
+    }));
+    return { results, totalChunks: nDocs };
+  }
 
   const LOCAL_TOPICS = [
     {
@@ -544,26 +692,35 @@
     wrapper.innerHTML = `
       <button id="ai-fab" type="button" class="ai-fab" aria-expanded="false" aria-controls="ai-drawer">
         <span class="ai-fab-dot" aria-hidden="true"></span>
-        <span>Ask Cacao AI</span>
+        <span>Ask RAG Cacao AI</span>
       </button>
 
-      <aside id="ai-drawer" class="ai-drawer" hidden aria-label="Atelier Cacao AI Sommelier Chat">
+      <aside id="ai-drawer" class="ai-drawer" hidden aria-label="Atelier Cacao RAG AI Sommelier Chat">
         <div class="ai-drawer-header">
           <div>
-            <strong>Atelier Cacao AI Sommelier</strong>
-            <span id="ai-mode-label" class="ai-mode-label">Connected to Catalog &amp; Encyclopedia</span>
+            <strong>Atelier Cacao RAG AI</strong>
+            <span id="ai-mode-label" class="ai-mode-label">RAG Active &bull; BM25 + TF-IDF</span>
           </div>
           <div class="ai-header-actions">
+            <button id="ai-rag-info-btn" type="button" class="ai-icon-btn" title="RAG Pipeline & Index Info">RAG</button>
             <button id="ai-settings-btn" type="button" class="ai-icon-btn" title="Optional Gemini API Key">Key</button>
             <button id="ai-clear-btn" type="button" class="ai-icon-btn" title="Clear conversation">Clear</button>
             <button id="ai-close-btn" type="button" class="ai-icon-btn" aria-label="Close AI chat">&times;</button>
           </div>
         </div>
 
+        <div id="ai-rag-panel" class="ai-key-panel" hidden>
+          <div id="ai-rag-stats-text">Indexing 26 encyclopedia chunks + live catalog...</div>
+          <label class="ai-checkbox-row">
+            <input id="ai-rag-auto-open" type="checkbox" checked />
+            <span>Auto-expand retrieved RAG citations in chat replies</span>
+          </label>
+        </div>
+
         <div id="ai-key-panel" class="ai-key-panel" hidden>
           <label for="ai-api-key-input">Optional Gemini API Key (session only):</label>
           <div class="ai-key-row">
-            <input id="ai-api-key-input" type="password" placeholder="AIza... (leave empty for built-in AI)" />
+            <input id="ai-api-key-input" type="password" placeholder="AIza... (leave empty for built-in RAG AI)" />
             <button id="ai-api-key-save" type="button" class="btn-chip">Save</button>
           </div>
         </div>
@@ -571,14 +728,15 @@
         <div id="ai-messages" class="ai-messages" aria-live="polite"></div>
 
         <div class="ai-quick-prompts">
-          <button type="button" class="ai-chip" data-prompt="Recommend a 70%+ fruity chocolate from the live catalog">Fruity 70%+ pick</button>
+          <button type="button" class="ai-chip" data-prompt="Explain theobromine, flavanols, and cacao chemistry">Cacao chemistry</button>
+          <button type="button" class="ai-chip" data-prompt="What wine or coffee pairs best with 70% dark chocolate?">Drink pairings</button>
           <button type="button" class="ai-chip" data-prompt="What are the tempering curves for dark, milk, and white chocolate?">Tempering curves</button>
           <button type="button" class="ai-chip" data-prompt="Explain 1:1, 2:1, and 3:1 ganache ratios">Ganache ratios</button>
-          <button type="button" class="ai-chip" data-prompt="How do I tell fat bloom from sugar bloom?">Bloom help</button>
+          <button type="button" class="ai-chip" data-prompt="Compare Criollo vs Nacional cacao cultivars">Cultivars</button>
         </div>
 
         <form id="ai-chat-form" class="ai-chat-form">
-          <input id="ai-chat-input" type="text" required placeholder="Ask about cacao %, tempering, pairings, or catalog..." aria-label="Message Atelier Cacao AI" />
+          <input id="ai-chat-input" type="text" required placeholder="Ask RAG AI about cacao, tempering, pairings, or catalog..." aria-label="Message Atelier Cacao RAG AI" />
           <button id="ai-send-btn" type="submit" class="btn-primary">Send</button>
         </form>
       </aside>
@@ -589,6 +747,10 @@
     const drawer = document.getElementById("ai-drawer");
     const closeBtn = document.getElementById("ai-close-btn");
     const clearBtn = document.getElementById("ai-clear-btn");
+    const ragInfoBtn = document.getElementById("ai-rag-info-btn");
+    const ragPanel = document.getElementById("ai-rag-panel");
+    const ragStatsText = document.getElementById("ai-rag-stats-text");
+    const ragAutoOpen = document.getElementById("ai-rag-auto-open");
     const settingsBtn = document.getElementById("ai-settings-btn");
     const keyPanel = document.getElementById("ai-key-panel");
     const keyInput = document.getElementById("ai-api-key-input");
@@ -600,7 +762,7 @@
 
     keyInput.value = sessionStorage.getItem(GEMINI_KEY_STORAGE) || "";
 
-    function appendMessage(role, content, links, mode) {
+    function appendMessage(role, content, links, mode, ragSources, expandSources) {
       const bubble = document.createElement("div");
       bubble.className = `ai-msg ${role === "user" ? "is-user" : "is-assistant"}`;
 
@@ -608,6 +770,26 @@
       body.className = "ai-msg-body";
       body.innerHTML = formatAiText(content);
       bubble.appendChild(body);
+
+      if (role === "assistant" && Array.isArray(ragSources) && ragSources.length > 0) {
+        const details = document.createElement("details");
+        details.className = "rag-sources-box";
+        if (expandSources && ragAutoOpen.checked) {
+          details.open = true;
+        }
+        const summary = document.createElement("summary");
+        summary.textContent = `RAG Retrieved Context (${ragSources.length} sources)`;
+        details.appendChild(summary);
+        const list = document.createElement("ul");
+        ragSources.forEach((src, i) => {
+          const li = document.createElement("li");
+          const pct = Math.round(Number(src.score || 0) * 100);
+          li.innerHTML = `<span class="rag-cite-num">[${i + 1}]</span> <a href="${escapeHtml(src.sourceUrl || "index.html")}">${escapeHtml(src.title)}</a> <span class="rag-score">${pct}% match</span><div class="rag-snippet">${escapeHtml(src.snippet || "")}</div>`;
+          list.appendChild(li);
+        });
+        details.appendChild(list);
+        bubble.appendChild(details);
+      }
 
       if (role === "assistant" && Array.isArray(links) && links.length > 0) {
         const linkRow = document.createElement("div");
@@ -624,7 +806,13 @@
       if (role === "assistant" && mode) {
         const tag = document.createElement("span");
         tag.className = "ai-msg-mode";
-        tag.textContent = mode === "gemini" ? "Gemini Live AI" : "Cacao Sommelier AI";
+        const labels = {
+          "rag-gemini": "RAG + Gemini Live AI",
+          gemini: "RAG + Gemini Live AI",
+          "rag-local": "BM25 RAG + Cacao AI",
+          "local-ai": "BM25 RAG + Cacao AI"
+        };
+        tag.textContent = labels[mode] || "BM25 RAG + Cacao AI";
         bubble.appendChild(tag);
       }
 
@@ -636,12 +824,13 @@
       messagesEl.innerHTML = "";
       appendMessage(
         "assistant",
-        "Welcome to **Atelier Cacao AI**! Ask me about any bar in your live catalog, cacao percentages, Criollo/Nacional cultivars, Form V tempering, ganache ratios, or bloom troubleshooting.",
+        "Welcome to **Atelier Cacao RAG AI**! Ask me anything about chocolate chemistry, global origins, tempering curves, ganache ratios, wine/coffee pairings, or bars in your live catalog—every answer retrieves and cites matching chunks.",
         [
-          { label: "Tasting Catalog", url: "index.html#tasting-catalog" },
-          { label: "URL Cloud", url: "index.html#url-cloud-section" }
+          { label: "RAG Knowledge Explorer", url: "index.html#rag-explorer" },
+          { label: "Tasting Catalog (CRUD)", url: "index.html#tasting-catalog" }
         ],
-        llmConfiguredOnServer ? "gemini" : "local-ai"
+        llmConfiguredOnServer ? "rag-gemini" : "rag-local",
+        []
       );
     }
 
@@ -659,14 +848,29 @@
 
     async function loadHistory() {
       await detectBackend();
+      const corpus = await loadKnowledgeCorpus();
+      const catCount = getFallbackCatalog().length;
+      let totalChunks = corpus.length + catCount;
+      let engineDesc = "Browser BM25 + TF-IDF";
+      if (backendAvailable) {
+        try {
+          const st = await apiRequest("/api/rag/stats");
+          totalChunks = st.totalChunks || totalChunks;
+          engineDesc = `SQLite ${st.engine || "BM25 + TF-IDF"}`;
+          ragStatsText.textContent = `Engine: ${engineDesc} • ${st.corpusChunks} encyclopedia + ${st.catalogChunks} catalog chunks (${totalChunks} total).`;
+        } catch (_) {}
+      } else {
+        ragStatsText.textContent = `Engine: ${engineDesc} • ${corpus.length} encyclopedia + ${catCount} catalog chunks (${totalChunks} total).`;
+      }
+
       const hasKey = Boolean(sessionStorage.getItem(GEMINI_KEY_STORAGE));
       modeLabel.textContent = backendAvailable
         ? llmConfiguredOnServer || hasKey
-          ? "SQLite + Gemini AI Ready"
-          : "SQLite + Cacao Sommelier AI"
+          ? `RAG (${totalChunks} chunks) + Gemini AI`
+          : `RAG (${totalChunks} chunks) • SQLite BM25`
         : hasKey
-          ? "Browser Storage + Gemini AI Ready"
-          : "Catalog + Cacao Sommelier AI";
+          ? `RAG (${totalChunks} chunks) + Gemini AI`
+          : `RAG (${totalChunks} chunks) • Browser BM25`;
 
       if (!backendAvailable) {
         const saved = getFallbackChat();
@@ -674,7 +878,7 @@
           showWelcome();
         } else {
           messagesEl.innerHTML = "";
-          saved.forEach((m) => appendMessage(m.role, m.content, m.links, m.mode));
+          saved.forEach((m, i) => appendMessage(m.role, m.content, m.links, m.mode, m.ragSources, i === saved.length - 1));
         }
         return;
       }
@@ -686,44 +890,27 @@
           showWelcome();
         } else {
           messagesEl.innerHTML = "";
-          msgs.forEach((m) => appendMessage(m.role, m.content, m.links, m.mode));
+          msgs.forEach((m, i) => appendMessage(m.role, m.content, m.links, m.mode, m.ragSources, i === msgs.length - 1));
         }
       } catch (_) {
         showWelcome();
       }
     }
 
-    function buildStaticAiReply(text) {
+    function expandStaticFollowUp(text) {
+      const words = String(text || "").toLowerCase().match(/[a-z0-9%]+/g) || [];
+      const hasMarker = words.length <= 5 || words.some((w) => ["it", "its", "that", "those", "them", "this", "pair", "temper"].includes(w));
+      if (!hasMarker) return text;
+      const prevUsers = getFallbackChat().filter((m) => m.role === "user").slice(-2);
+      if (!prevUsers.length) return text;
+      return `${prevUsers.map((m) => m.content).join(" ")} ${text}`;
+    }
+
+    async function buildStaticAiReply(text) {
       const catalog = getFallbackCatalog();
       const lower = text.toLowerCase();
-      const tokens = (lower.match(/[a-z0-9%]+/g) || []).filter((t) => t.length >= 2);
-      const pctMatch = lower.match(/(\d{2,3})\s*%/);
-      const targetPct = pctMatch ? Number(pctMatch[1]) : null;
-
-      const scoredCatalog = catalog
-        .map((item) => {
-          const blob = `${item.name} ${item.category} ${item.origin} ${item.cultivar} ${item.tasting_notes} ${item.cacao_percent}%`.toLowerCase();
-          let score = 0;
-          tokens.forEach((tok) => {
-            if (blob.includes(tok)) score += 2;
-          });
-          if (targetPct !== null && Math.abs(Number(item.cacao_percent) - targetPct) <= 8) score += 3;
-          if (/fruity|berry|citrus|bright/.test(lower) && /raspberry|orange|currant|cranberry|berry|hibiscus/.test(blob)) score += 3;
-          if (/nutty|hazelnut|creamy|caramel|sweet/.test(lower) && /hazelnut|caramel|butter|cream|almond|shortbread/.test(blob)) score += 3;
-          return { score, item };
-        })
-        .filter((x) => x.score > 0)
-        .sort((a, b) => b.score - a.score || b.item.rating - a.item.rating)
-        .slice(0, 3)
-        .map((x) => x.item);
-
-      const topicHits = LOCAL_TOPICS
-        .map((topic) => ({
-          hits: topic.keywords.reduce((acc, kw) => acc + (lower.includes(kw) ? 1 : 0), 0),
-          topic
-        }))
-        .filter((x) => x.hits > 0)
-        .sort((a, b) => b.hits - a.hits);
+      const retrievalQuery = expandStaticFollowUp(text);
+      const { results: ragResults, totalChunks } = await retrieveClientRag(retrievalQuery, catalog, 4);
 
       const parts = [];
       const links = [];
@@ -741,50 +928,65 @@
         const avg = catalog.length
           ? (catalog.reduce((s, i) => s + Number(i.cacao_percent || 0), 0) / catalog.length).toFixed(1)
           : 0;
-        parts.push(`Your live Tasting Catalog currently holds ${catalog.length} chocolate bars (average cacao: ${avg}%).`);
+        parts.push(`Your live Tasting Catalog holds ${catalog.length} chocolate bars (average cacao: ${avg}%) across ${totalChunks} indexed RAG chunks.`);
       }
 
-      topicHits.slice(0, 2).forEach(({ topic }) => {
-        parts.push(`**${topic.title}**\n${topic.summary}`);
-        addLinks(topic.links);
-      });
+      const encyc = ragResults.filter((r) => r.kind === "encyclopedia");
+      const catHits = ragResults.filter((r) => r.kind === "catalog");
 
-      if (scoredCatalog.length) {
+      if (encyc.length) {
+        encyc.slice(0, 2).forEach((ch, idx) => {
+          parts.push(`**[${idx + 1}] ${ch.title}** (${Math.round(ch.score * 100)}% match)\n${ch.content}`);
+        });
+        addLinks(encyc.slice(0, 3).map((ch) => ({ label: ch.title, url: ch.sourceUrl })));
+      } else if (ragResults.length) {
+        ragResults.slice(0, 2).forEach((ch, idx) => {
+          parts.push(`**[${idx + 1}] ${ch.title}** (${Math.round(ch.score * 100)}% match)\n${ch.content}`);
+        });
+      }
+
+      if (catHits.length) {
         const lines = ["**Matching Bars in Your Catalog:**"];
-        scoredCatalog.forEach((m) => {
-          lines.push(`• **${m.name}** (${m.cacao_percent}% • ${m.origin}) — ${m.tasting_notes} | Temper: ${m.temper_temp} | $${Number(m.price_usd).toFixed(2)}`);
+        catHits.slice(0, 3).forEach((ch) => {
+          lines.push(`• ${ch.content}`);
         });
         parts.push(lines.join("\n"));
+        addLinks([{ label: "Tasting Catalog (CRUD)", url: "index.html#tasting-catalog" }]);
       }
 
       if (!parts.length) {
         const topPicks = catalog.slice().sort((a, b) => Number(b.rating) - Number(a.rating)).slice(0, 3);
         parts.push(
-          "I am the **Atelier Cacao AI Sommelier**, connected to your live Tasting Catalog and encyclopedia.\n" +
+          `I am the **Atelier Cacao RAG AI Sommelier**, indexing ${totalChunks} knowledge chunks and your live Tasting Catalog.\n` +
             (topPicks.length
               ? "Top-rated bars right now:\n" +
                 topPicks.map((m) => `• **${m.name}** (${m.cacao_percent}% ${m.category}) — ${m.tasting_notes}`).join("\n")
               : "")
         );
         addLinks([
-          { label: "Tasting Catalog (CRUD)", url: "index.html#tasting-catalog" },
-          { label: "Interactive URL Cloud", url: "index.html#url-cloud-section" },
-          { label: "Form V Tempering", url: "bean-to-bar.html#tempering" }
+          { label: "RAG Knowledge Explorer", url: "index.html#rag-explorer" },
+          { label: "Cacao Science & Pairings", url: "index.html#chocolate-science-pairings" },
+          { label: "Tasting Catalog (CRUD)", url: "index.html#tasting-catalog" }
         ]);
       }
 
-      return { reply: parts.join("\n\n"), mode: "local-ai", links: links.slice(0, 4) };
+      return { reply: parts.join("\n\n"), mode: "rag-local", links: links.slice(0, 4), ragSources: ragResults };
     }
 
     async function callBrowserGemini(text, apiKey) {
       const catalog = getFallbackCatalog();
+      const { results: ragResults, totalChunks } = await retrieveClientRag(text, catalog, 4);
+      const ragContext = ragResults
+        .map((r, i) => `[${i + 1}] ${r.title} (${r.sourceUrl}, score=${r.score}):\n${r.content}`)
+        .join("\n\n");
       const summary = catalog
         .slice(0, 30)
         .map((i) => `- ${i.name} | ${i.category} | ${i.cacao_percent}% | ${i.origin} | ${i.cultivar} | Notes: ${i.tasting_notes} | Temper: ${i.temper_temp} | $${Number(i.price_usd).toFixed(2)}`)
         .join("\n");
       const systemText =
-        `You are the Atelier Cacao AI Sommelier embedded in Atelier Cacao (current page: ${currentPage}). ` +
-        `Reference the user's live catalog below when helpful:\n${summary}`;
+        `You are the Atelier Cacao RAG AI Sommelier embedded in Atelier Cacao (current page: ${currentPage}). ` +
+        `Use the Retrieved RAG Context (${totalChunks} indexed chunks) below and cite [1], [2].\n\n` +
+        `RETRIEVED RAG CONTEXT:\n${ragContext}\n\nLIVE CATALOG:\n${summary}`;
       const res = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
@@ -793,7 +995,7 @@
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemText }] },
             contents: [{ role: "user", parts: [{ text }] }],
-            generationConfig: { temperature: 0.5, maxOutputTokens: 450 }
+            generationConfig: { temperature: 0.45, maxOutputTokens: 500 }
           })
         }
       );
@@ -803,8 +1005,8 @@
         ? json.candidates[0].content.parts.map((p) => p.text || "").join("").trim()
         : "";
       if (!replyText) throw new Error("Empty Gemini response");
-      const hints = buildStaticAiReply(text);
-      return { reply: replyText, mode: "gemini", links: hints.links };
+      const hints = await buildStaticAiReply(text);
+      return { reply: replyText, mode: "rag-gemini", links: hints.links, ragSources: ragResults };
     }
 
     async function localFallbackReply(text) {
@@ -814,7 +1016,7 @@
           return await callBrowserGemini(text, apiKey);
         } catch (_) {}
       }
-      return buildStaticAiReply(text);
+      return await buildStaticAiReply(text);
     }
 
     async function sendMessage(text) {
@@ -826,7 +1028,7 @@
 
       const typing = document.createElement("div");
       typing.className = "ai-msg is-assistant is-typing";
-      typing.textContent = "Thinking...";
+      typing.textContent = "Retrieving top-K RAG chunks & generating...";
       messagesEl.appendChild(typing);
       messagesEl.scrollTop = messagesEl.scrollHeight;
 
@@ -846,15 +1048,15 @@
         } else {
           data = await localFallbackReply(trimmed);
           const saved = getFallbackChat();
-          saved.push({ role: "user", content: trimmed, links: [], mode: data.mode });
-          saved.push({ role: "assistant", content: data.reply, links: data.links || [], mode: data.mode });
+          saved.push({ role: "user", content: trimmed, links: [], mode: data.mode, ragSources: [] });
+          saved.push({ role: "assistant", content: data.reply, links: data.links || [], mode: data.mode, ragSources: data.ragSources || [] });
           saveFallbackChat(saved);
         }
         typing.remove();
-        appendMessage("assistant", data.reply, data.links || [], data.mode);
+        appendMessage("assistant", data.reply, data.links || [], data.mode, data.ragSources || [], true);
       } catch (err) {
         typing.remove();
-        appendMessage("assistant", `Error: ${err.message || "Could not reach AI assistant."}`, [], "local-ai");
+        appendMessage("assistant", `Error: ${err.message || "Could not reach AI assistant."}`, [], "rag-local", []);
       }
     }
 
@@ -875,8 +1077,14 @@
     });
     closeBtn.addEventListener("click", closeDrawer);
 
+    ragInfoBtn.addEventListener("click", () => {
+      ragPanel.hidden = !ragPanel.hidden;
+      if (!ragPanel.hidden) keyPanel.hidden = true;
+    });
+
     settingsBtn.addEventListener("click", () => {
       keyPanel.hidden = !keyPanel.hidden;
+      if (!keyPanel.hidden) ragPanel.hidden = true;
     });
 
     keySave.addEventListener("click", () => {
@@ -915,8 +1123,111 @@
     loadHistory();
   }
 
+  // ---------------- RAG Knowledge Explorer ----------------
+  function initRagExplorer() {
+    const root = document.getElementById("rag-explorer-app");
+    if (!root) return;
+
+    root.innerHTML = `
+      <div class="rag-explorer-card">
+        <form id="rag-search-form" class="rag-search-bar">
+          <input id="rag-query-input" type="search" required placeholder="Query the RAG Knowledge Base (e.g. 'theobromine and flavanols', 'best wine pairing for 75% dark', 'how to fix fat bloom')..." aria-label="Search Atelier Cacao RAG corpus" />
+          <button type="submit" class="btn-primary">Retrieve &amp; Ground</button>
+        </form>
+        <div class="rag-sample-row">
+          <span class="rag-sample-label">Try RAG queries:</span>
+          <button type="button" class="ai-chip js-rag-sample" data-q="theobromine flavanols polyphenols cacao chemistry">Cacao chemistry</button>
+          <button type="button" class="ai-chip js-rag-sample" data-q="wine coffee pairing dark milk ruby">Drink pairings</button>
+          <button type="button" class="ai-chip js-rag-sample" data-q="why is real white chocolate ivory instead of pure white">White vs compound</button>
+          <button type="button" class="ai-chip js-rag-sample" data-q="form V cocoa butter tempering curve">Form V tempering</button>
+          <button type="button" class="ai-chip js-rag-sample" data-q="vietnam ben tre modica stone ground">Vietnam &amp; Modica</button>
+        </div>
+        <div id="rag-meta-bar" class="rag-meta-bar">Indexing 26 encyclopedia chunks + live chocolate catalog (BM25 + TF-IDF Hybrid RAG)...</div>
+        <div id="rag-results-grid" class="rag-results-grid"></div>
+      </div>
+    `;
+
+    const form = document.getElementById("rag-search-form");
+    const input = document.getElementById("rag-query-input");
+    const metaBar = document.getElementById("rag-meta-bar");
+    const resultsGrid = document.getElementById("rag-results-grid");
+
+    async function runRagSearch(query) {
+      const q = (query || "").trim();
+      if (!q) return;
+      metaBar.textContent = `Retrieving top chunks for "${q}"...`;
+
+      let results = [];
+      let totalChunks = 0;
+
+      await detectBackend();
+      if (backendAvailable) {
+        try {
+          const data = await apiRequest(`/api/rag/search?q=${encodeURIComponent(q)}&k=4`);
+          results = data.results || [];
+          totalChunks = data.totalChunks || 0;
+        } catch (_) {}
+      }
+
+      if (!backendAvailable) {
+        const res = await retrieveClientRag(q, getFallbackCatalog(), 4);
+        results = res.results;
+        totalChunks = res.totalChunks;
+      }
+
+      metaBar.textContent = `Retrieved top ${results.length} chunk${results.length === 1 ? "" : "s"} from ${totalChunks} indexed documents (${backendAvailable ? "SQLite BM25/TF-IDF Engine" : "Browser BM25/TF-IDF Engine"}).`;
+
+      if (!results.length) {
+        resultsGrid.innerHTML = `<div class="catalog-empty">No matching RAG chunks found for "${escapeHtml(q)}". Try broader terms like "tempering", "criollo", "ganache", or "pairing".</div>`;
+        return;
+      }
+
+      resultsGrid.innerHTML = results
+        .map(
+          (r, idx) => `
+          <article class="rag-chunk-card">
+            <div class="rag-chunk-head">
+              <span class="rag-rank">#${idx + 1}</span>
+              <span class="badge-pill">${escapeHtml(r.category)}</span>
+              <span class="rag-score-badge">${Math.round(Number(r.score || 0) * 100)}% relevance</span>
+            </div>
+            <h4>${escapeHtml(r.title)}</h4>
+            <p>${escapeHtml(r.content)}</p>
+            <div class="rag-chunk-foot">
+              <a class="card-link" href="${escapeHtml(r.sourceUrl)}">Open Source Chapter &rarr;</a>
+              <button type="button" class="btn-chip js-rag-ask-ai" data-q="${escapeHtml(q)}">Ask AI with Context</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runRagSearch(input.value);
+    });
+
+    root.querySelectorAll(".js-rag-sample").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = btn.dataset.q;
+        runRagSearch(btn.dataset.q);
+      });
+    });
+
+    resultsGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".js-rag-ask-ai");
+      if (!btn) return;
+      window.dispatchEvent(new CustomEvent("atelier-ai-ask", { detail: { prompt: btn.dataset.q } }));
+    });
+
+    input.value = "theobromine flavanols pairing";
+    runRagSearch(input.value);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initCatalogStudio();
+    initRagExplorer();
     initAiChatWidget();
   });
 })();
