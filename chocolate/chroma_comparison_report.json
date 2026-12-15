@@ -1,0 +1,218 @@
+{
+  "ingest_summaries": {
+    "sentence:tfidf-svd:cosine": {
+      "chroma_backend": "sqlite-chroma-compat",
+      "collection": "atelier_cacao_sentence_tfidf_svd_cosine",
+      "embedding_backend": "tfidf-svd",
+      "embedding_dim": 128,
+      "metric": "cosine",
+      "chunk_summary": {
+        "total_chunks": 151,
+        "by_kind": {
+          "encyclopedia": 41,
+          "html": 96,
+          "catalog": 14
+        },
+        "avg_chars": 354.1,
+        "avg_words": 49.9,
+        "min_chars": 61,
+        "max_chars": 989
+      },
+      "vector_count": 151,
+      "ingest_ms": 1234.43
+    },
+    "sentence:hash-384:cosine": {
+      "chroma_backend": "sqlite-chroma-compat",
+      "collection": "atelier_cacao_sentence_hash_384_cosine",
+      "embedding_backend": "hash-384",
+      "embedding_dim": 384,
+      "metric": "cosine",
+      "chunk_summary": {
+        "total_chunks": 151,
+        "by_kind": {
+          "encyclopedia": 41,
+          "html": 96,
+          "catalog": 14
+        },
+        "avg_chars": 354.1,
+        "avg_words": 49.9,
+        "min_chars": 61,
+        "max_chars": 989
+      },
+      "vector_count": 151,
+      "ingest_ms": 620.86
+    },
+    "sentence:tfidf-svd:l2": {
+      "chroma_backend": "sqlite-chroma-compat",
+      "collection": "atelier_cacao_sentence_tfidf_svd_l2",
+      "embedding_backend": "tfidf-svd",
+      "embedding_dim": 128,
+      "metric": "l2",
+      "chunk_summary": {
+        "total_chunks": 151,
+        "by_kind": {
+          "encyclopedia": 41,
+          "html": 96,
+          "catalog": 14
+        },
+        "avg_chars": 354.1,
+        "avg_words": 49.9,
+        "min_chars": 61,
+        "max_chars": 989
+      },
+      "vector_count": 151,
+      "ingest_ms": 1238.92
+    },
+    "fixed:tfidf-svd:cosine": {
+      "chroma_backend": "sqlite-chroma-compat",
+      "collection": "atelier_cacao_fixed_tfidf_svd_cosine",
+      "embedding_backend": "tfidf-svd",
+      "embedding_dim": 128,
+      "metric": "cosine",
+      "chunk_summary": {
+        "total_chunks": 151,
+        "by_kind": {
+          "encyclopedia": 39,
+          "html": 98,
+          "catalog": 14
+        },
+        "avg_chars": 347.2,
+        "avg_words": 49.1,
+        "min_chars": 90,
+        "max_chars": 479
+      },
+      "vector_count": 151,
+      "ingest_ms": 1116.24
+    },
+    "section:tfidf-svd:cosine": {
+      "chroma_backend": "sqlite-chroma-compat",
+      "collection": "atelier_cacao_section_tfidf_svd_cosine",
+      "embedding_backend": "tfidf-svd",
+      "embedding_dim": 99,
+      "metric": "cosine",
+      "chunk_summary": {
+        "total_chunks": 100,
+        "by_kind": {
+          "encyclopedia": 26,
+          "html": 60,
+          "catalog": 14
+        },
+        "avg_chars": 477.8,
+        "avg_words": 67.3,
+        "min_chars": 122,
+        "max_chars": 989
+      },
+      "vector_count": 100,
+      "ingest_ms": 1080.52
+    }
+  },
+  "benchmark_summary": [
+    {
+      "Engine": "BM25 + TF-IDF Lexical",
+      "Backend": "sqlite-bm25",
+      "Chunks": 40,
+      "Hit@3": "6/6",
+      "Avg Term Recall@3": 1.0,
+      "Avg Top1 Score": 0.96,
+      "Avg Latency (ms)": 6.01
+    },
+    {
+      "Engine": "ChromaDB (tfidf-svd 128d, Cosine, Sentence)",
+      "Backend": "sqlite-chroma-compat",
+      "Chunks": 151,
+      "Hit@3": "6/6",
+      "Avg Term Recall@3": 1.0,
+      "Avg Top1 Score": 0.66,
+      "Avg Latency (ms)": 53.45
+    },
+    {
+      "Engine": "ChromaDB (hash-384 384d, Cosine, Sentence)",
+      "Backend": "sqlite-chroma-compat",
+      "Chunks": 151,
+      "Hit@3": "5/6",
+      "Avg Term Recall@3": 0.758,
+      "Avg Top1 Score": 0.41,
+      "Avg Latency (ms)": 32.18
+    },
+    {
+      "Engine": "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)",
+      "Backend": "sqlite-chroma-compat",
+      "Chunks": 151,
+      "Hit@3": "6/6",
+      "Avg Term Recall@3": 1.0,
+      "Avg Top1 Score": 0.606,
+      "Avg Latency (ms)": 62.56
+    },
+    {
+      "Engine": "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)",
+      "Backend": "sqlite-chroma-compat",
+      "Chunks": 151,
+      "Hit@3": "6/6",
+      "Avg Term Recall@3": 1.0,
+      "Avg Top1 Score": 0.678,
+      "Avg Latency (ms)": 70.48
+    }
+  ],
+  "per_query_top1": [
+    {
+      "query": "Form V cocoa butter tempering temperature curve for dark chocolate",
+      "top1": {
+        "BM25 + TF-IDF Lexical": "Cocoa Butter Polymorphism (Forms I–VI) & Tempering Curves (0.96)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Sentence)": "From Cacao Pod to Tempered Bar (0.5277)",
+        "ChromaDB (hash-384 384d, Cosine, Sentence)": "From Cacao Pod to Tempered Bar (0.3955)",
+        "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)": "From Cacao Pod to Tempered Bar (0.5143)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)": "3. Cocoa Butter Polymorphism & Form V Tempering (0.4931)"
+      }
+    },
+    {
+      "query": "Why is real white chocolate ivory instead of pure white?",
+      "top1": {
+        "BM25 + TF-IDF Lexical": "Authentic White Chocolate vs. Compound Coatings (0.96)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Sentence)": "Why Real White Chocolate Is Ivory, Not Pure White (0.6903)",
+        "ChromaDB (hash-384 384d, Cosine, Sentence)": "Why Real White Chocolate Is Ivory, Not Pure White (0.3775)",
+        "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)": "Why Real White Chocolate Is Ivory, Not Pure White (0.6175)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)": "Why Real White Chocolate Is Ivory, Not Pure White (0.726)"
+      }
+    },
+    {
+      "query": "Theobromine and flavanol polyphenols in dark cacao",
+      "top1": {
+        "BM25 + TF-IDF Lexical": "Cacao Chemistry: Theobromine, Flavanols, Anandamide & Lipids (0.96)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Sentence)": "Cacao Chemistry, Global Terroir & Tasting Pairings (0.6756)",
+        "ChromaDB (hash-384 384d, Cosine, Sentence)": "Cacao Chemistry, Global Terroir & Tasting Pairings (0.4042)",
+        "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)": "Cacao Chemistry, Global Terroir & Tasting Pairings (0.6065)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)": "Cacao Chemistry, Global Terroir & Tasting Pairings (0.7085)"
+      }
+    },
+    {
+      "query": "Best wine and coffee pairing for 70% fruity single-origin chocolate",
+      "top1": {
+        "BM25 + TF-IDF Lexical": "Chocolate Tasting & Beverage Pairing Guide (0.96)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Sentence)": "Cacao Cultivars & Single-Origin Terroir (0.5351)",
+        "ChromaDB (hash-384 384d, Cosine, Sentence)": "Cacao Cultivars & Single-Origin Terroir (0.3488)",
+        "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)": "Cacao Cultivars & Single-Origin Terroir (0.5182)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)": "Cacao Chemistry, Global Terroir & Tasting Pairings (0.5639)"
+      }
+    },
+    {
+      "query": "Madagascar Sambirano Trinitario raspberry citrus tasting notes",
+      "top1": {
+        "BM25 + TF-IDF Lexical": "Madagascar Sambirano 72% (72%) (0.96)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Sentence)": "Trinitario Hybrid & Madagascar Sambirano Terroir (0.8374)",
+        "ChromaDB (hash-384 384d, Cosine, Sentence)": "Trinitario Hybrid & Madagascar Sambirano Terroir (0.5036)",
+        "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)": "Trinitario Hybrid & Madagascar Sambirano Terroir (0.7546)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)": "Trinitario Hybrid & Madagascar Sambirano Terroir (0.8614)"
+      }
+    },
+    {
+      "query": "How to prevent fat bloom and sugar bloom during storage",
+      "top1": {
+        "BM25 + TF-IDF Lexical": "Preventing & Diagnosing Fat Bloom vs. Sugar Bloom (0.96)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Sentence)": "Preventing & Diagnosing Fat Bloom vs. Sugar Bloom (0.6965)",
+        "ChromaDB (hash-384 384d, Cosine, Sentence)": "Preventing & Diagnosing Fat Bloom vs. Sugar Bloom (0.4283)",
+        "ChromaDB (tfidf-svd 128d, L2 Euclidean, Sentence)": "Preventing & Diagnosing Fat Bloom vs. Sugar Bloom (0.6223)",
+        "ChromaDB (tfidf-svd 128d, Cosine, Fixed-Window)": "Preventing & Diagnosing Fat Bloom vs. Sugar Bloom (0.7124)"
+      }
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Atelier Cacao — Full-Stack Backend Server (SQLite CRUD + AI Cacao Sommelier)."""
 
+from collections import Counter
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -17,9 +19,19 @@ import urllib.request
 
 ROOT_DIR = Path(__file__).resolve().parent
 DB_PATH = ROOT_DIR / "cacao.db"
+KB_PATH = ROOT_DIR / "knowledge-base.json"
 DB_LOCK = threading.Lock()
 
-BLOCKED_STATIC_NAMES = {"server.py", "cacao.db", "brands"}
+BLOCKED_STATIC_NAMES = {
+    "server.py",
+    "cacao.db",
+    "brands",
+    "chunking.py",
+    "embeddings.py",
+    "chroma_store.py",
+    "chroma_compare.py",
+    "chroma_db",
+}
 
 SEED_CHOCOLATES = [
     {
@@ -141,6 +153,54 @@ SEED_CHOCOLATES = [
         "price_usd": 11.20,
         "rating": 4.7,
         "swatch_hex": "#9b4156",
+    },
+    {
+        "name": "Vietnam Ben Tre 72%",
+        "category": "Single-Origin",
+        "cacao_percent": 72,
+        "origin": "Mekong Delta, Vietnam",
+        "cultivar": "Trinitario",
+        "tasting_notes": "Tamarind, pink grapefruit, warm cinnamon spice, bright citrus",
+        "temper_temp": "45°C -> 27°C -> 31-32°C",
+        "price_usd": 10.25,
+        "rating": 4.8,
+        "swatch_hex": "#452116",
+    },
+    {
+        "name": "Dominican Hispaniola 70%",
+        "category": "Single-Origin",
+        "cacao_percent": 70,
+        "origin": "Duarte Province, Dominican Republic",
+        "cultivar": "Trinitario (Hispaniola)",
+        "tasting_notes": "Black cherry, red wine tannin, toasted almond, cocoa fudge",
+        "temper_temp": "45°C -> 27°C -> 31-32°C",
+        "price_usd": 9.40,
+        "rating": 4.7,
+        "swatch_hex": "#3b1e15",
+    },
+    {
+        "name": "Oat-Milk Craft 48%",
+        "category": "Ruby & Specialty",
+        "cacao_percent": 48,
+        "origin": "Colombia (Oat Milk Blend)",
+        "cultivar": "Trinitario / Plant-Based",
+        "tasting_notes": "Toasted oat cream, brown sugar, roasted cocoa, dairy-free melt",
+        "temper_temp": "43-44°C -> 26°C -> 29.5-30.5°C",
+        "price_usd": 9.60,
+        "rating": 4.6,
+        "swatch_hex": "#6c4832",
+    },
+    {
+        "name": "Sicilian Modica Stone-Ground 80%",
+        "category": "Ruby & Specialty",
+        "cacao_percent": 80,
+        "origin": "Modica, Italy (Ecuador Beans)",
+        "cultivar": "Cold-Worked Nacional",
+        "tasting_notes": "Sparkling unmelted cane sugar crunch, orange zest, raw roasted cacao",
+        "temper_temp": "Cold-worked <45°C (Unconched)",
+        "price_usd": 10.90,
+        "rating": 4.8,
+        "swatch_hex": "#2b160e",
     },
 ]
 
@@ -307,14 +367,35 @@ def init_db() -> None:
                     content TEXT NOT NULL,
                     mode TEXT NOT NULL,
                     links_json TEXT NOT NULL DEFAULT '[]',
+                    rag_sources_json TEXT NOT NULL DEFAULT '[]',
                     created_at TEXT NOT NULL
                 )
                 """
             )
-            count = conn.execute("SELECT COUNT(*) FROM chocolates").fetchone()[0]
-            if count == 0:
-                now = utc_now_iso()
-                for item in SEED_CHOCOLATES:
+            cols = {r[1] for r in conn.execute("PRAGMA table_info(chat_messages)").fetchall()}
+            if "rag_sources_json" not in cols:
+                conn.execute("ALTER TABLE chat_messages ADD COLUMN rag_sources_json TEXT NOT NULL DEFAULT '[]'")
+
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS rag_chunks (
+                    id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    category TEXT NOT NULL,
+                    source_url TEXT NOT NULL,
+                    tags_json TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                )
+                """
+            )
+
+            existing_names = {
+                r[0] for r in conn.execute("SELECT name FROM chocolates").fetchall()
+            }
+            now = utc_now_iso()
+            for item in SEED_CHOCOLATES:
+                if item["name"] not in existing_names:
                     conn.execute(
                         """
                         INSERT INTO chocolates (
@@ -335,6 +416,26 @@ def init_db() -> None:
                             item["rating"],
                             item["swatch_hex"],
                             now,
+                            now,
+                        ),
+                    )
+
+            if KB_PATH.exists():
+                kb_data = json.loads(KB_PATH.read_text(encoding="utf-8"))
+                conn.execute("DELETE FROM rag_chunks")
+                for ch in kb_data.get("chunks", []):
+                    conn.execute(
+                        """
+                        INSERT INTO rag_chunks (id, title, category, source_url, tags_json, content, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            ch["id"],
+                            ch["title"],
+                            ch.get("category", "General"),
+                            ch.get("sourceUrl", "index.html"),
+                            json.dumps(ch.get("tags", [])),
+                            ch["content"],
                             now,
                         ),
                     )
@@ -467,16 +568,189 @@ def score_catalog_matches(prompt: str, items: list) -> list:
     return [pair[1] for pair in scored[:3]]
 
 
-def generate_local_ai_reply(user_message: str, current_page: str, catalog: list) -> dict:
-    msg_lower = user_message.lower().strip()
-    matches = score_catalog_matches(user_message, catalog)
+STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "what", "how", "why",
+    "when", "where", "which", "who", "can", "you", "are", "was", "were", "have",
+    "has", "had", "does", "did", "into", "about", "your", "our", "all", "any",
+    "but", "not", "use", "using", "tell", "give", "show", "explain", "best",
+}
 
-    topic_hits = []
-    for topic in KNOWLEDGE_TOPICS:
-        hits = sum(1 for kw in topic["keywords"] if kw in msg_lower)
-        if hits > 0:
-            topic_hits.append((hits, topic))
-    topic_hits.sort(key=lambda x: x[0], reverse=True)
+SYNONYMS = {
+    "pink": ["ruby", "anthocyanin"],
+    "bitter": ["bittersweet", "tannic", "flavanols"],
+    "spots": ["bloom", "fat", "sugar"],
+    "streaks": ["bloom", "fat", "sugar"],
+    "white": ["ivory", "cocoa", "butter", "white"],
+    "wine": ["pairing", "pinot", "port"],
+    "coffee": ["pairing", "espresso", "cortado"],
+    "drink": ["pairing", "drinking", "chocolat"],
+    "pair": ["pairing", "pairings"],
+    "health": ["flavanols", "theobromine", "polyphenols"],
+    "antioxidant": ["flavanols", "polyphenols"],
+    "vegan": ["plant", "oat", "dairy"],
+    "crunch": ["modica", "stone", "sugar"],
+    "melt": ["tempering", "form", "cocoa"],
+    "shine": ["gloss", "tempering", "form"],
+    "snap": ["tempering", "form"],
+}
+
+
+def tokenize_rag(text: str, expand_synonyms: bool = False) -> list:
+    raw_tokens = re.findall(r"[a-z0-9%]+", text.lower())
+    tokens = [t for t in raw_tokens if (len(t) >= 2 or "%" in t) and t not in STOPWORDS]
+    if expand_synonyms:
+        extra = []
+        for t in tokens:
+            extra.extend(SYNONYMS.get(t, []))
+        tokens.extend(extra)
+    return tokens
+
+
+def load_rag_documents(catalog: list) -> list:
+    docs = []
+    with DB_LOCK:
+        conn = get_conn()
+        try:
+            rows = conn.execute("SELECT id, title, category, source_url, tags_json, content FROM rag_chunks").fetchall()
+        finally:
+            conn.close()
+
+    for r in rows:
+        try:
+            tags = json.loads(r["tags_json"])
+        except json.JSONDecodeError:
+            tags = []
+        docs.append({
+            "id": r["id"],
+            "title": r["title"],
+            "category": r["category"],
+            "sourceUrl": r["source_url"],
+            "tags": tags,
+            "content": r["content"],
+            "kind": "encyclopedia",
+        })
+
+    for item in catalog:
+        docs.append({
+            "id": f"catalog-{item['id']}",
+            "title": f"{item['name']} ({item['cacao_percent']}%)",
+            "category": f"Catalog • {item['category']}",
+            "sourceUrl": "index.html#tasting-catalog",
+            "tags": [item["category"], item["origin"], item["cultivar"], f"{item['cacao_percent']}%"],
+            "content": (
+                f"{item['name']} is a {item['cacao_percent']}% {item['category']} chocolate from {item['origin']} "
+                f"(cultivar: {item['cultivar']}). Tasting notes: {item['tasting_notes']}. "
+                f"Tempering curve: {item['temper_temp']}. Price: ${item['price_usd']:.2f}, Rating: {item['rating']}/5."
+            ),
+            "kind": "catalog",
+        })
+    return docs
+
+
+def retrieve_rag_context(query: str, catalog: list, top_k: int = 4) -> tuple:
+    docs = load_rag_documents(catalog)
+    if not docs:
+        return [], 0
+
+    q_tokens = tokenize_rag(query, expand_synonyms=True)
+    if not q_tokens:
+        return [], len(docs)
+
+    doc_tokens_list = []
+    title_tokens_list = []
+    df = Counter()
+    for d in docs:
+        full_text = f"{d['title']} {' '.join(d['tags'])} {d['content']}"
+        dt = tokenize_rag(full_text, expand_synonyms=False)
+        tt = set(tokenize_rag(f"{d['title']} {' '.join(d['tags'])}", expand_synonyms=False))
+        doc_tokens_list.append(dt)
+        title_tokens_list.append(tt)
+        for term in set(dt):
+            df[term] += 1
+
+    n_docs = len(docs)
+    avgdl = sum(len(dt) for dt in doc_tokens_list) / max(1, n_docs)
+    k1 = 1.5
+    b = 0.75
+    q_counts = Counter(q_tokens)
+
+    scored = []
+    for idx, d in enumerate(docs):
+        dt = doc_tokens_list[idx]
+        if not dt:
+            continue
+        tf = Counter(dt)
+        dl = len(dt)
+        bm25 = 0.0
+        matched_terms = 0
+        for term, q_freq in q_counts.items():
+            if term not in tf:
+                continue
+            matched_terms += 1
+            idf = math.log((n_docs - df[term] + 0.5) / (df[term] + 0.5) + 1.0)
+            numer = tf[term] * (k1 + 1.0)
+            denom = tf[term] + k1 * (1.0 - b + b * (dl / avgdl))
+            title_boost = 1.35 if term in title_tokens_list[idx] else 1.0
+            bm25 += idf * (numer / denom) * title_boost * min(1.5, 1.0 + 0.2 * (q_freq - 1))
+
+        if bm25 > 0:
+            coverage = matched_terms / max(1, len(set(q_tokens)))
+            raw_score = bm25 * (0.75 + 0.5 * coverage)
+            scored.append((raw_score, d))
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    if not scored:
+        return [], n_docs
+
+    max_score = scored[0][0]
+    results = []
+    for raw_score, d in scored[:top_k]:
+        norm = round(min(0.99, max(0.25, (raw_score / max(max_score, 1e-6)) * 0.96)), 2)
+        snippet = d["content"][:210].rstrip() + ("..." if len(d["content"]) > 210 else "")
+        results.append({
+            "id": d["id"],
+            "title": d["title"],
+            "category": d["category"],
+            "sourceUrl": d["sourceUrl"],
+            "kind": d["kind"],
+            "score": norm,
+            "snippet": snippet,
+            "content": d["content"],
+        })
+    return results, n_docs
+
+
+def build_rag_query_with_history(user_message: str, session_id: str) -> str:
+    """Expand short or pronoun follow-up questions using recent user turns for conversational RAG."""
+    msg_lower = user_message.lower().strip()
+    follow_up_markers = ("it", "its", "that", "those", "them", "this", "which one", "pair", "temper")
+    words = re.findall(r"[a-z0-9%]+", msg_lower)
+    is_follow_up = len(words) <= 5 or any(m in words for m in follow_up_markers)
+    if not is_follow_up or not session_id:
+        return user_message
+
+    with DB_LOCK:
+        conn = get_conn()
+        try:
+            prev_rows = conn.execute(
+                "SELECT content FROM chat_messages WHERE session_id = ? AND role = 'user' "
+                "ORDER BY id DESC LIMIT 2",
+                (session_id,),
+            ).fetchall()
+        finally:
+            conn.close()
+
+    if not prev_rows:
+        return user_message
+    prev_context = " ".join(r["content"] for r in reversed(prev_rows))
+    return f"{prev_context} {user_message}"
+
+
+def generate_local_ai_reply(user_message: str, current_page: str, catalog: list, retrieval_query: str = "") -> dict:
+    msg_lower = user_message.lower().strip()
+    effective_query = retrieval_query or user_message
+    matches = score_catalog_matches(effective_query, catalog)
+    rag_results, total_chunks = retrieve_rag_context(effective_query, catalog, top_k=4)
 
     links = []
     seen_urls = set()
@@ -493,12 +767,17 @@ def generate_local_ai_reply(user_message: str, current_page: str, catalog: list)
         avg_cacao = round(sum(i["cacao_percent"] for i in catalog) / len(catalog), 1) if catalog else 0
         parts.append(
             f"The live SQLite catalog currently holds {len(catalog)} chocolate bars "
-            f"(average cacao: {avg_cacao}%)."
+            f"(average cacao: {avg_cacao}%) indexed across {total_chunks} RAG chunks."
         )
 
-    for _, topic in topic_hits[:2]:
-        parts.append(f"**{topic['title']}**\n{topic['summary']}")
-        add_links(topic["links"])
+    encyc_chunks = [r for r in rag_results if r["kind"] == "encyclopedia"]
+    if encyc_chunks:
+        for idx, ch in enumerate(encyc_chunks[:2], 1):
+            parts.append(f"**[{idx}] {ch['title']}** ({int(ch['score'] * 100)}% match)\n{ch['content']}")
+        add_links([{"label": ch["title"], "url": ch["sourceUrl"]} for ch in encyc_chunks[:3]])
+    elif rag_results:
+        for idx, ch in enumerate(rag_results[:2], 1):
+            parts.append(f"**[{idx}] {ch['title']}** ({int(ch['score'] * 100)}% match)\n{ch['content']}")
 
     if matches:
         lines = ["**Matching Bars in Live Catalog:**"]
@@ -508,27 +787,28 @@ def generate_local_ai_reply(user_message: str, current_page: str, catalog: list)
                 f"{m['tasting_notes']} | Temper: {m['temper_temp']} | ${m['price_usd']:.2f}"
             )
         parts.append("\n".join(lines))
+        add_links([{"label": "Tasting Catalog (CRUD)", "url": "index.html#tasting-catalog"}])
 
     if not parts:
         top_rated = sorted(catalog, key=lambda x: x["rating"], reverse=True)[:3]
         rec_lines = [
-            "I am the **Atelier Cacao AI Sommelier**, connected to your live SQLite chocolate catalog and encyclopedia."
+            f"I am the **Atelier Cacao RAG AI Sommelier**, indexing {total_chunks} knowledge chunks and your live SQLite catalog."
         ]
         if top_rated:
-            rec_lines.append("Here are top-rated picks currently in your catalog:")
+            rec_lines.append("Top-rated picks currently in your catalog:")
             for m in top_rated:
                 rec_lines.append(
                     f"• **{m['name']}** ({m['cacao_percent']}% {m['category']}) — {m['tasting_notes']}"
                 )
         rec_lines.append(
-            "Ask me about tempering curves, ganache ratios (1:1 / 2:1 / 3:1), cacao cultivars, "
-            "fat vs. sugar bloom, or pairings from the live catalog!"
+            "Ask me about cacao chemistry (theobromine & flavanols), wine/coffee pairings, "
+            "tempering curves, ganache ratios, cultivars, or bloom troubleshooting!"
         )
         parts.append("\n".join(rec_lines))
         add_links([
-            {"label": "Interactive URL Cloud", "url": "index.html#url-cloud-section"},
+            {"label": "RAG Explorer", "url": "index.html#rag-explorer"},
+            {"label": "Cacao Science & Pairings", "url": "index.html#chocolate-science-pairings"},
             {"label": "Tasting Catalog (CRUD)", "url": "index.html#tasting-catalog"},
-            {"label": "Tempering Science", "url": "bean-to-bar.html#tempering"},
         ])
 
     if current_page and current_page != "index.html" and not links:
@@ -536,31 +816,49 @@ def generate_local_ai_reply(user_message: str, current_page: str, catalog: list)
 
     return {
         "reply": "\n\n".join(parts),
-        "mode": "local-ai",
+        "mode": "rag-local",
+        "totalChunks": total_chunks,
         "links": links[:4],
         "catalogMatches": matches,
+        "ragSources": [
+            {
+                "id": r["id"],
+                "title": r["title"],
+                "category": r["category"],
+                "sourceUrl": r["sourceUrl"],
+                "score": r["score"],
+                "snippet": r["snippet"],
+            }
+            for r in rag_results
+        ],
     }
 
 
-def call_gemini_api(user_message: str, current_page: str, catalog: list, api_key: str) -> dict:
+def call_gemini_api(user_message: str, current_page: str, catalog: list, api_key: str, retrieval_query: str = "") -> dict:
+    effective_query = retrieval_query or user_message
+    rag_results, total_chunks = retrieve_rag_context(effective_query, catalog, top_k=4)
+    rag_context = "\n\n".join(
+        f"[{idx}] {r['title']} ({r['sourceUrl']}, score={r['score']}):\n{r['content']}"
+        for idx, r in enumerate(rag_results, 1)
+    )
     catalog_summary = "\n".join(
         f"- {i['name']} | {i['category']} | {i['cacao_percent']}% | {i['origin']} | "
         f"{i['cultivar']} | Notes: {i['tasting_notes']} | Temper: {i['temper_temp']} | ${i['price_usd']:.2f} | Rating: {i['rating']}"
         for i in catalog[:30]
     )
     system_text = (
-        "You are the Atelier Cacao AI Sommelier, an expert chocolatier and cacao botanist embedded in the "
-        "Atelier Cacao multi-page encyclopedia (pages: index.html, dark-chocolate.html, milk-chocolate.html, "
-        "white-chocolate.html, ruby-specialty.html, single-origin.html, bean-to-bar.html, confections.html). "
+        "You are the Atelier Cacao RAG AI Sommelier, an expert chocolatier and cacao botanist embedded in the "
+        "Atelier Cacao multi-page encyclopedia. "
         f"The user is currently viewing `{current_page or 'index.html'}`.\n"
-        "Use the live SQLite catalog below when recommending or referencing bars. Be concise, accurate, and practical.\n\n"
+        f"Ground your answer in the Retrieved RAG Context below (indexed from {total_chunks} chunks) and cite sources like [1], [2].\n\n"
+        f"RETRIEVED RAG CONTEXT:\n{rag_context}\n\n"
         f"LIVE CATALOG ({len(catalog)} items):\n{catalog_summary}"
     )
 
     payload = {
         "systemInstruction": {"parts": [{"text": system_text}]},
         "contents": [{"role": "user", "parts": [{"text": user_message}]}],
-        "generationConfig": {"temperature": 0.5, "maxOutputTokens": 450},
+        "generationConfig": {"temperature": 0.45, "maxOutputTokens": 500},
     }
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
@@ -582,12 +880,14 @@ def call_gemini_api(user_message: str, current_page: str, catalog: list, api_key
     if not text:
         raise ValueError("Empty response from Gemini API.")
 
-    local_hints = generate_local_ai_reply(user_message, current_page, catalog)
+    local_hints = generate_local_ai_reply(user_message, current_page, catalog, retrieval_query=effective_query)
     return {
         "reply": text,
-        "mode": "gemini",
+        "mode": "rag-gemini",
+        "totalChunks": total_chunks,
         "links": local_hints["links"],
         "catalogMatches": local_hints["catalogMatches"],
+        "ragSources": local_hints["ragSources"],
     }
 
 
@@ -634,6 +934,7 @@ class AtelierRequestHandler(SimpleHTTPRequestHandler):
                 conn = get_conn()
                 try:
                     total = conn.execute("SELECT COUNT(*) FROM chocolates").fetchone()[0]
+                    rag_total = conn.execute("SELECT COUNT(*) FROM rag_chunks").fetchone()[0]
                 finally:
                     conn.close()
             return self.send_json(
@@ -642,9 +943,79 @@ class AtelierRequestHandler(SimpleHTTPRequestHandler):
                     "status": "ok",
                     "db": "sqlite",
                     "count": total,
+                    "ragChunks": rag_total + total,
+                    "ragEngine": "BM25 + TF-IDF Hybrid",
                     "llmConfigured": bool(os.environ.get("GEMINI_API_KEY")),
                 },
             )
+
+        if path == "/api/rag/stats":
+            with DB_LOCK:
+                conn = get_conn()
+                try:
+                    corpus_count = conn.execute("SELECT COUNT(*) FROM rag_chunks").fetchone()[0]
+                    catalog_count = conn.execute("SELECT COUNT(*) FROM chocolates").fetchone()[0]
+                finally:
+                    conn.close()
+            return self.send_json(
+                HTTPStatus.OK,
+                {
+                    "corpusChunks": corpus_count,
+                    "catalogChunks": catalog_count,
+                    "totalChunks": corpus_count + catalog_count,
+                    "engine": "BM25 + TF-IDF Hybrid RAG",
+                },
+            )
+
+        if path == "/api/rag/search":
+            query = qs.get("q", [""])[0].strip()
+            try:
+                k = max(1, min(10, int(qs.get("k", ["4"])[0])))
+            except ValueError:
+                k = 4
+            if not query:
+                return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Query parameter 'q' is required."})
+            catalog = fetch_catalog()
+            results, total_chunks = retrieve_rag_context(query, catalog, top_k=k)
+            return self.send_json(
+                HTTPStatus.OK,
+                {"query": query, "totalChunks": total_chunks, "results": results},
+            )
+
+        if path == "/api/chroma/query":
+            query = qs.get("q", [""])[0].strip()
+            backend = qs.get("backend", ["tfidf-svd"])[0]
+            metric = qs.get("metric", ["cosine"])[0]
+            strategy = qs.get("strategy", ["sentence"])[0]
+            try:
+                k = max(1, min(10, int(qs.get("k", ["4"])[0])))
+            except ValueError:
+                k = 4
+            if not query:
+                return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Query parameter 'q' is required."})
+            from chroma_store import query_chroma
+
+            res = query_chroma(
+                query,
+                top_k=k,
+                embedding_backend=backend,
+                metric=metric,
+                strategy=strategy,
+            )
+            return self.send_json(HTTPStatus.OK, res)
+
+        if path == "/api/chroma/compare":
+            query = qs.get("q", [""])[0].strip()
+            try:
+                k = max(1, min(5, int(qs.get("k", ["3"])[0])))
+            except ValueError:
+                k = 3
+            if not query:
+                return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Query parameter 'q' is required."})
+            from chroma_compare import compare_single_query
+
+            comp = compare_single_query(query, top_k=k)
+            return self.send_json(HTTPStatus.OK, comp)
 
         if path == "/api/chocolates":
             category = qs.get("category", [""])[0]
@@ -677,7 +1048,7 @@ class AtelierRequestHandler(SimpleHTTPRequestHandler):
                 conn = get_conn()
                 try:
                     rows = conn.execute(
-                        "SELECT id, role, content, mode, links_json, created_at "
+                        "SELECT id, role, content, mode, links_json, rag_sources_json, created_at "
                         "FROM chat_messages WHERE session_id = ? ORDER BY id ASC LIMIT 60",
                         (session_id,),
                     ).fetchall()
@@ -690,6 +1061,10 @@ class AtelierRequestHandler(SimpleHTTPRequestHandler):
                     item["links"] = json.loads(item.pop("links_json", "[]"))
                 except json.JSONDecodeError:
                     item["links"] = []
+                try:
+                    item["ragSources"] = json.loads(item.pop("rag_sources_json", "[]"))
+                except json.JSONDecodeError:
+                    item["ragSources"] = []
                 history.append(item)
             return self.send_json(HTTPStatus.OK, {"messages": history})
 
@@ -759,18 +1134,19 @@ class AtelierRequestHandler(SimpleHTTPRequestHandler):
                 return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "Message cannot be empty."})
 
             catalog = fetch_catalog()
+            retrieval_query = build_rag_query_with_history(message, session_id)
             api_key = user_api_key or os.environ.get("GEMINI_API_KEY", "").strip()
 
             result = None
             warning = None
             if api_key:
                 try:
-                    result = call_gemini_api(message, current_page, catalog, api_key)
+                    result = call_gemini_api(message, current_page, catalog, api_key, retrieval_query=retrieval_query)
                 except (urllib.error.URLError, urllib.error.HTTPError, ValueError, TimeoutError) as exc:
                     warning = f"External Gemini call unavailable ({exc}); answered with built-in Cacao AI."
 
             if result is None:
-                result = generate_local_ai_reply(message, current_page, catalog)
+                result = generate_local_ai_reply(message, current_page, catalog, retrieval_query=retrieval_query)
                 if warning:
                     result["warning"] = warning
 
@@ -779,18 +1155,19 @@ class AtelierRequestHandler(SimpleHTTPRequestHandler):
                 conn = get_conn()
                 try:
                     conn.execute(
-                        "INSERT INTO chat_messages (session_id, role, content, mode, links_json, created_at) "
-                        "VALUES (?, 'user', ?, ?, '[]', ?)",
+                        "INSERT INTO chat_messages (session_id, role, content, mode, links_json, rag_sources_json, created_at) "
+                        "VALUES (?, 'user', ?, ?, '[]', '[]', ?)",
                         (session_id, message[:2000], result["mode"], now),
                     )
                     conn.execute(
-                        "INSERT INTO chat_messages (session_id, role, content, mode, links_json, created_at) "
-                        "VALUES (?, 'assistant', ?, ?, ?, ?)",
+                        "INSERT INTO chat_messages (session_id, role, content, mode, links_json, rag_sources_json, created_at) "
+                        "VALUES (?, 'assistant', ?, ?, ?, ?, ?)",
                         (
                             session_id,
                             result["reply"],
                             result["mode"],
                             json.dumps(result.get("links", [])),
+                            json.dumps(result.get("ragSources", [])),
                             now,
                         ),
                     )
