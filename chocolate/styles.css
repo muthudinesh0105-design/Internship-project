@@ -1597,3 +1597,13 @@ section:target {
   font-weight: 800;
   color: var(--cacao-75);
 }
+
+.rag-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.rag-compare-wrap {
+  width: 100%;
+}

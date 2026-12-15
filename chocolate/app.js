@@ -177,6 +177,89 @@
     return { results, totalChunks: nDocs };
   }
 
+  function hashToken384(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function embedVector384(text) {
+    const dim = 384;
+    const vec = new Float32Array(dim);
+    const words = String(text || "").toLowerCase().match(/[a-z0-9%]+/g) || [];
+    const addFeat = (feat, weight) => {
+      const h = hashToken384(feat);
+      const idx = h % dim;
+      const sign = (h & 1) === 0 ? 1 : -1;
+      vec[idx] += sign * weight;
+    };
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      addFeat("w:" + w, 2.0);
+      if (i + 1 < words.length) addFeat("bi:" + w + "_" + words[i + 1], 1.5);
+      for (let j = 0; j + 3 <= w.length; j++) {
+        addFeat("tri:" + w.slice(j, j + 3), 0.65);
+      }
+    }
+    let norm = 0;
+    for (let i = 0; i < dim; i++) norm += vec[i] * vec[i];
+    norm = Math.sqrt(norm);
+    if (norm > 1e-12) {
+      for (let i = 0; i < dim; i++) vec[i] /= norm;
+    }
+    return vec;
+  }
+
+  async function retrieveClientVectors(query, catalog, topK, metric) {
+    const t0 = performance.now();
+    const corpus = await loadKnowledgeCorpus();
+    const docs = corpus.concat(
+      (catalog || []).map((item) => ({
+        id: `catalog-${item.id}`,
+        title: `${item.name} (${item.cacao_percent}%)`,
+        category: `Catalog • ${item.category}`,
+        sourceUrl: "index.html#tasting-catalog",
+        tags: [item.category, item.origin, item.cultivar, `${item.cacao_percent}%`],
+        content: `${item.name} is a ${item.cacao_percent}% ${item.category} chocolate from ${item.origin} (cultivar: ${item.cultivar}). Tasting notes: ${item.tasting_notes}. Tempering: ${item.temper_temp}.`,
+        kind: "catalog"
+      }))
+    );
+    const qVec = embedVector384(query);
+    const scored = docs.map((d) => {
+      const dVec = embedVector384(`${d.title} ${(d.tags || []).join(" ")} ${d.content}`);
+      let dot = 0;
+      let l2Sq = 0;
+      for (let i = 0; i < 384; i++) {
+        dot += qVec[i] * dVec[i];
+        const diff = qVec[i] - dVec[i];
+        l2Sq += diff * diff;
+      }
+      const dist = metric === "l2" ? l2Sq : 1.0 - dot;
+      const sim = metric === "l2" ? 1.0 / (1.0 + Math.max(0, dist)) : Math.max(0, dot);
+      return {
+        id: d.id,
+        title: d.title,
+        category: d.category,
+        sourceUrl: d.sourceUrl,
+        kind: d.kind,
+        distance: Number(dist.toFixed(4)),
+        score: Number(sim.toFixed(4)),
+        similarity: Number(sim.toFixed(4)),
+        content: d.content,
+        snippet: d.content.length > 210 ? d.content.slice(0, 210).trimEnd() + "..." : d.content
+      };
+    });
+    scored.sort((a, b) => a.distance - b.distance);
+    return {
+      results: scored.slice(0, topK || 4),
+      totalChunks: docs.length,
+      latencyMs: Number((performance.now() - t0).toFixed(2))
+    };
+  }
+
   const LOCAL_TOPICS = [
     {
       keywords: ["temper", "tempering", "crystal", "form v", "polymorph", "snap", "gloss", "curve"],
@@ -1123,26 +1206,31 @@
     loadHistory();
   }
 
-  // ---------------- RAG Knowledge Explorer ----------------
+  // ---------------- RAG Knowledge Explorer & ChromaDB Comparison ----------------
   function initRagExplorer() {
     const root = document.getElementById("rag-explorer-app");
     if (!root) return;
 
     root.innerHTML = `
       <div class="rag-explorer-card">
-        <form id="rag-search-form" class="rag-search-bar">
-          <input id="rag-query-input" type="search" required placeholder="Query the RAG Knowledge Base (e.g. 'theobromine and flavanols', 'best wine pairing for 75% dark', 'how to fix fat bloom')..." aria-label="Search Atelier Cacao RAG corpus" />
-          <button type="submit" class="btn-primary">Retrieve &amp; Ground</button>
+        <div class="rag-mode-tabs" role="tablist" aria-label="RAG Retrieval Mode">
+          <button type="button" class="cloud-filter-btn is-active js-rag-mode" data-mode="bm25">BM25 + TF-IDF RAG</button>
+          <button type="button" class="cloud-filter-btn js-rag-mode" data-mode="chroma">ChromaDB Vector Query</button>
+          <button type="button" class="cloud-filter-btn js-rag-mode" data-mode="compare">Compare: BM25 vs. ChromaDB</button>
+        </div>
+        <form id="rag-search-form" class="rag-search-bar" style="margin-top: 0.75rem;">
+          <input id="rag-query-input" type="search" required placeholder="Query RAG / ChromaDB (e.g. 'theobromine and flavanols', 'Form V tempering curve', 'white chocolate ivory')..." aria-label="Search Atelier Cacao RAG corpus" />
+          <button type="submit" class="btn-primary">Run Query</button>
         </form>
         <div class="rag-sample-row">
-          <span class="rag-sample-label">Try RAG queries:</span>
+          <span class="rag-sample-label">Try queries:</span>
           <button type="button" class="ai-chip js-rag-sample" data-q="theobromine flavanols polyphenols cacao chemistry">Cacao chemistry</button>
           <button type="button" class="ai-chip js-rag-sample" data-q="wine coffee pairing dark milk ruby">Drink pairings</button>
           <button type="button" class="ai-chip js-rag-sample" data-q="why is real white chocolate ivory instead of pure white">White vs compound</button>
           <button type="button" class="ai-chip js-rag-sample" data-q="form V cocoa butter tempering curve">Form V tempering</button>
           <button type="button" class="ai-chip js-rag-sample" data-q="vietnam ben tre modica stone ground">Vietnam &amp; Modica</button>
         </div>
-        <div id="rag-meta-bar" class="rag-meta-bar">Indexing 26 encyclopedia chunks + live chocolate catalog (BM25 + TF-IDF Hybrid RAG)...</div>
+        <div id="rag-meta-bar" class="rag-meta-bar">Indexing encyclopedia chunks + live chocolate catalog...</div>
         <div id="rag-results-grid" class="rag-results-grid"></div>
       </div>
     `;
@@ -1151,34 +1239,149 @@
     const input = document.getElementById("rag-query-input");
     const metaBar = document.getElementById("rag-meta-bar");
     const resultsGrid = document.getElementById("rag-results-grid");
+    let activeMode = "bm25";
 
     async function runRagSearch(query) {
       const q = (query || "").trim();
       if (!q) return;
-      metaBar.textContent = `Retrieving top chunks for "${q}"...`;
-
-      let results = [];
-      let totalChunks = 0;
+      metaBar.textContent = `Running ${activeMode.toUpperCase()} query for "${q}"...`;
 
       await detectBackend();
-      if (backendAvailable) {
+
+      if (activeMode === "compare") {
+        if (backendAvailable) {
+          try {
+            const comp = await apiRequest(`/api/chroma/compare?q=${encodeURIComponent(q)}&k=3`);
+            metaBar.textContent = `Side-by-side comparison across ${comp.engines.length} engines for "${q}".`;
+            resultsGrid.className = "rag-compare-wrap";
+            resultsGrid.innerHTML = `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Retrieval Engine</th>
+                      <th>Backend</th>
+                      <th>Chunks</th>
+                      <th>Latency</th>
+                      <th>Top-1 Match (Score)</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${comp.engines
+                      .map((eng) => {
+                        const top = (eng.results || [])[0] || {};
+                        return `
+                          <tr>
+                            <td><strong>${escapeHtml(eng.engine)}</strong></td>
+                            <td><code>${escapeHtml(eng.backend)}</code></td>
+                            <td>${escapeHtml(eng.total_docs)}</td>
+                            <td>${escapeHtml(eng.latency_ms)} ms</td>
+                            <td>${escapeHtml(top.title || "-")} <strong>(${escapeHtml(top.score || 0)})</strong></td>
+                            <td><a href="${escapeHtml(top.sourceUrl || "index.html")}">Open &rarr;</a></td>
+                          </tr>
+                        `;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `;
+            return;
+          } catch (_) {}
+        }
+        const t0 = performance.now();
+        const bmRes = await retrieveClientRag(q, getFallbackCatalog(), 3);
+        const bmMs = Number((performance.now() - t0).toFixed(2));
+        const vecCos = await retrieveClientVectors(q, getFallbackCatalog(), 3, "cosine");
+        const vecL2 = await retrieveClientVectors(q, getFallbackCatalog(), 3, "l2");
+        const engines = [
+          { engine: "BM25 + TF-IDF Lexical", backend: "browser-bm25", total_docs: bmRes.totalChunks, latency_ms: bmMs, results: bmRes.results },
+          { engine: "Vector 384d (Cosine, Chroma-compat)", backend: "browser-vector-384d", total_docs: vecCos.totalChunks, latency_ms: vecCos.latencyMs, results: vecCos.results },
+          { engine: "Vector 384d (L2 Euclidean, Chroma-compat)", backend: "browser-vector-384d", total_docs: vecL2.totalChunks, latency_ms: vecL2.latencyMs, results: vecL2.results }
+        ];
+        metaBar.textContent = `Browser comparison across ${engines.length} engines for "${q}" (run 'python server.py' for 151-chunk SQLite ChromaDB + LSA 128d).`;
+        resultsGrid.className = "rag-compare-wrap";
+        resultsGrid.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Retrieval Engine</th>
+                  <th>Backend</th>
+                  <th>Chunks</th>
+                  <th>Latency</th>
+                  <th>Top-1 Match (Score)</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${engines
+                  .map((eng) => {
+                    const top = (eng.results || [])[0] || {};
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(eng.engine)}</strong></td>
+                        <td><code>${escapeHtml(eng.backend)}</code></td>
+                        <td>${escapeHtml(eng.total_docs)}</td>
+                        <td>${escapeHtml(eng.latency_ms)} ms</td>
+                        <td>${escapeHtml(top.title || "-")} <strong>(${escapeHtml(top.score || 0)})</strong></td>
+                        <td><a href="${escapeHtml(top.sourceUrl || "index.html")}">Open &rarr;</a></td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      resultsGrid.className = "rag-results-grid";
+      let results = [];
+      let totalChunks = 0;
+      let engineLabel = "Browser BM25/TF-IDF Engine";
+
+      if (activeMode === "chroma" && backendAvailable) {
+        try {
+          const data = await apiRequest(`/api/chroma/query?q=${encodeURIComponent(q)}&k=4&backend=tfidf-svd&metric=cosine&strategy=sentence`);
+          results = (data.results || []).map((r) => ({
+            ...r,
+            score: r.similarity,
+            content: r.document
+          }));
+          totalChunks = data.total_vectors || 0;
+          engineLabel = `ChromaDB (${data.chroma_backend}, ${data.embedding_backend}, ${data.latency_ms} ms)`;
+        } catch (_) {}
+      }
+
+      if (!results.length && activeMode === "chroma") {
+        const vecRes = await retrieveClientVectors(q, getFallbackCatalog(), 4, "cosine");
+        results = vecRes.results;
+        totalChunks = vecRes.totalChunks;
+        engineLabel = `Browser 384d Vector Cosine (${vecRes.latencyMs} ms)`;
+      }
+
+      if (!results.length && backendAvailable && activeMode === "bm25") {
         try {
           const data = await apiRequest(`/api/rag/search?q=${encodeURIComponent(q)}&k=4`);
           results = data.results || [];
           totalChunks = data.totalChunks || 0;
+          engineLabel = "SQLite BM25/TF-IDF Engine";
         } catch (_) {}
       }
 
-      if (!backendAvailable) {
+      if (!results.length) {
         const res = await retrieveClientRag(q, getFallbackCatalog(), 4);
         results = res.results;
         totalChunks = res.totalChunks;
       }
 
-      metaBar.textContent = `Retrieved top ${results.length} chunk${results.length === 1 ? "" : "s"} from ${totalChunks} indexed documents (${backendAvailable ? "SQLite BM25/TF-IDF Engine" : "Browser BM25/TF-IDF Engine"}).`;
+      metaBar.textContent = `Retrieved top ${results.length} chunk${results.length === 1 ? "" : "s"} from ${totalChunks} indexed documents (${engineLabel}).`;
 
       if (!results.length) {
-        resultsGrid.innerHTML = `<div class="catalog-empty">No matching RAG chunks found for "${escapeHtml(q)}". Try broader terms like "tempering", "criollo", "ganache", or "pairing".</div>`;
+        resultsGrid.innerHTML = `<div class="catalog-empty">No matching chunks found for "${escapeHtml(q)}". Try broader terms like "tempering", "criollo", "ganache", or "pairing".</div>`;
         return;
       }
 
@@ -1189,7 +1392,7 @@
             <div class="rag-chunk-head">
               <span class="rag-rank">#${idx + 1}</span>
               <span class="badge-pill">${escapeHtml(r.category)}</span>
-              <span class="rag-score-badge">${Math.round(Number(r.score || 0) * 100)}% relevance</span>
+              <span class="rag-score-badge">${Math.round(Number(r.score || 0) * 100)}% match</span>
             </div>
             <h4>${escapeHtml(r.title)}</h4>
             <p>${escapeHtml(r.content)}</p>
@@ -1202,6 +1405,15 @@
         )
         .join("");
     }
+
+    root.querySelectorAll(".js-rag-mode").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMode = btn.dataset.mode;
+        root.querySelectorAll(".js-rag-mode").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        runRagSearch(input.value || "theobromine flavanols pairing");
+      });
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
